@@ -1,0 +1,22 @@
+Package PKG_OPERACIONES compilado
+
+
+Package Body PKG_OPERACIONES compilado
+
+Sin errores.
+Sin errores.
+
+Trigger TRG_VENTA_AUDITORIA compilado
+
+
+Trigger TRG_DESPACHO_AUDITORIA compilado
+
+Sin errores.
+Sin errores.
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS 
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------
+PKG_OPERACIONES                                                                                                                  PACKAGE                 VALID  
+PKG_OPERACIONES                                                                                                                  PACKAGE BODY            VALID  
+TRG_DESPACHO_AUDITORIA                                                                                                           TRIGGER                 VALID  
+TRG_VENTA_AUDITORIA                                                                                                              TRIGGER                 VALID

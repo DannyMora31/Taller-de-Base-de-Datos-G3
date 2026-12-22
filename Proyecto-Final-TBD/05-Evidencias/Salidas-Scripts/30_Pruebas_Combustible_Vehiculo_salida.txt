@@ -1,0 +1,17 @@
+=== Pruebas 29: combustible del dispensador vs combustible del vehiculo ===
+OK    P-00 hay dispensadores activos de gasolina normal, especial, diesel (estacion 1)
+OK    P-01 hay dispensador de GNV en la estacion 1 (si no, se omiten T-04/T-05)
+OK    T-01 auto DIESEL carga GASOLINA -> RECHAZADA
+OK    T-02 el mensaje nombra COMBUSTIBLE_NO_COINCIDE
+OK    T-03 no se guardo ninguna venta
+OK    T-04 quedo alerta COMBUSTIBLE_NO_COINCIDE anclada a la placa
+OK    T-05 auto DIESEL carga GNV -> RECHAZADA
+OK    T-06 auto DIESEL carga DIESEL -> se vende
+OK    T-07 auto GASOLINA carga DIESEL -> RECHAZADA
+OK    T-08 auto GASOLINA NORMAL carga GASOLINA NORMAL -> se vende
+OK    T-09 auto GASOLINA NORMAL carga GASOLINA ESPECIAL (misma familia) -> NO se rechaza por combustible
+OK    T-10 cotizar auto DIESEL con GASOLINA -> RECHAZADA con el codigo en el mensaje
+OK    T-11 venta en bidon no se rechaza por combustible
+=== RESUMEN: 13 OK, 0 FALLAS ===
+
+Procedimiento PL/SQL terminado correctamente.

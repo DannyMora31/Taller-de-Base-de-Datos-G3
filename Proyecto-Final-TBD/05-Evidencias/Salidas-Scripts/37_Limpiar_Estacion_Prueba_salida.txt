@@ -1,0 +1,34 @@
+--- 1.a ejecucion (ensayo): se detuvo por seguridad, la estacion tenia 1 usuario asignado ---
+Estacion 23: ESTACION PRUEBA
+  surtidores ........ 2
+  dispensadores ..... 2
+  existencias ....... 4
+  ventas ............ 0
+  despachos ......... 0
+  usuarios asignados  1
+ERROR: ORA-20901: La estacion tiene ventas, despachos o usuarios asignados. No se borra nada: revisar a mano. -> se hizo ROLLBACK.
+
+Procedimiento PL/SQL terminado correctamente.
+
+--- usuario asignado (id_estacion = 23) ---
+ID_USUARIO NOMBRE_USUARIO                 ROL                  ESTADO               ID_ESTACION
+---------- ------------------------------ -------------------- -------------------- -----------
+        54 adminestacion1                 ADMIN_ESTACION       ACTIVO                        23
+
+(se reasigno adminestacion1 a la estacion 1 con UPDATE usuario_sistema SET id_estacion = 1 WHERE id_usuario = 54 AND id_estacion = 23; COMMIT;)
+
+--- 2.a ejecucion (ensayo) ---
+Estacion 23: ESTACION PRUEBA
+  surtidores ........ 2
+  dispensadores ..... 2
+  existencias ....... 4
+  ventas ............ 0
+  despachos ......... 0
+  usuarios asignados  0
+Estaciones borradas ..... 1
+Estaciones antes/despues  23 / 22
+>>> ENSAYO: se hizo ROLLBACK, no se cambio nada.
+
+Procedimiento PL/SQL terminado correctamente.
+
+(la aplicacion con DEFINE aplicar = SI y su verificacion final: el equipo informo que salieron bien; falta pegar el texto exacto de esa salida)

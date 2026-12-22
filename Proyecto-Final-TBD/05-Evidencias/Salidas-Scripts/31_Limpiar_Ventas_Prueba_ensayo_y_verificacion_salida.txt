@@ -1,0 +1,16 @@
+--- ENSAYO (DEFINE aplicar = NO) ---
+Ventas borradas ......... 6
+Alertas borradas ........ 0
+auditoria_venta borradas  6
+auditoria_general borr. . 6
+Ventas antes/despues .... 66537 / 66531
+>>> ENSAYO: se hizo ROLLBACK, no se cambio nada.
+
+Procedimiento PL/SQL terminado correctamente.
+
+--- VERIFICACION POSTERIOR A APLICAR (DEFINE aplicar = SI) ---
+  COUNT(*)
+----------
+     66531
+
+no se ha seleccionado ninguna fila

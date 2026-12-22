@@ -1,0 +1,15 @@
+--- ENSAYO (DEFINE aplicar = NO) ---
+Despachos borrados ......... 1
+auditoria_despacho borradas  1
+auditoria_general borradas . 1
+Despachos antes/despues .... 1402 / 1401
+>>> ENSAYO: se hizo ROLLBACK, no se cambio nada.
+
+Procedimiento PL/SQL terminado correctamente.
+
+--- VERIFICACION POSTERIOR A APLICAR (DEFINE aplicar = SI) ---
+  COUNT(*)
+----------
+      1401
+
+no se ha seleccionado ninguna fila
