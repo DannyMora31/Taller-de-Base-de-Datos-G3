@@ -1,0 +1,219 @@
+======================================================================
+0. Comprobacion de seguridad: debe ser SYSTEM en FREEPDB1
+======================================================================
+OK    conexion correcta: SYSTEM en FREEPDB1
+
+Procedimiento PL/SQL terminado correctamente.
+---- 1. Perfil de contrasenas ----
+ERROR CREATE PROFILE PERFIL_PROYECTO -> ORA-02379: el perfil PERFIL_PROYECTO ya existe
+---- 2. Roles de minimo privilegio ----
+ERROR CREATE ROLE ROL_APP -> ORA-01921: conflicto entre el nombre de rol 'ROL_APP' y nombre de usuario o rol
+ERROR CREATE ROLE ROL_ANALISTA -> ORA-01921: conflicto entre el nombre de rol 'ROL_ANALISTA' y nombre de usuario o rol
+ERROR CREATE ROLE ROL_AUDITOR -> ORA-01921: conflicto entre el nombre de rol 'ROL_AUDITOR' y nombre de usuario o rol
+---- 4. Vistas con datos protegidos (esquema COMB) ----
+OK    VIEW V_PERSONA_ENMASCARADA
+OK    VIEW V_VENTA_ANALISIS
+OK    VIEW V_USUARIO_SISTEMA_SEGURA
+---- 2b. Permisos de ROL_APP: solo ejecutar el paquete y leer catalogos ----
+OK    GRANT EXECUTE PKG_OPERACIONES -> ROL_APP
+OK    GRANT SELECT COMBUSTIBLE -> ROL_APP
+OK    GRANT SELECT ESTACION_SERVICIO -> ROL_APP
+OK    GRANT SELECT SURTIDOR -> ROL_APP
+OK    GRANT SELECT DISPENSADOR -> ROL_APP
+OK    GRANT SELECT TIPO_VEHICULO -> ROL_APP
+OK    GRANT SELECT TIPO_SERVICIO -> ROL_APP
+---- 2c. Permisos de ROL_ANALISTA: solo vistas protegidas y catalogos ----
+OK    GRANT SELECT V_PERSONA_ENMASCARADA -> ROL_ANALISTA
+OK    GRANT SELECT V_VENTA_ANALISIS -> ROL_ANALISTA
+OK    GRANT SELECT COMBUSTIBLE -> ROL_ANALISTA
+OK    GRANT SELECT ESTACION_SERVICIO -> ROL_ANALISTA
+OK    GRANT SELECT TIPO_VEHICULO -> ROL_ANALISTA
+OK    GRANT SELECT TIPO_SERVICIO -> ROL_ANALISTA
+---- 2d. Permisos de ROL_AUDITOR: solo lectura de auditoria y alertas ----
+OK    GRANT SELECT AUDITORIA_GENERAL -> ROL_AUDITOR
+OK    GRANT SELECT AUDITORIA_VENTA -> ROL_AUDITOR
+OK    GRANT SELECT AUDITORIA_DESPACHO -> ROL_AUDITOR
+OK    GRANT SELECT ALERTA -> ROL_AUDITOR
+OK    GRANT SELECT V_USUARIO_SISTEMA_SEGURA -> ROL_AUDITOR
+---- 3. Usuarios nuevos (las contrasenas no se imprimen) ----
+ERROR CREATE USER USR_APP -> ORA-01920: conflicto entre el nombre de usuario 'USR_APP' y otro nombre de usuario o rol
+ERROR CREATE USER USR_ANALISTA -> ORA-01920: conflicto entre el nombre de usuario 'USR_ANALISTA' y otro nombre de usuario o rol
+ERROR CREATE USER USR_AUDITOR -> ORA-01920: conflicto entre el nombre de usuario 'USR_AUDITOR' y otro nombre de usuario o rol
+OK    GRANT CREATE SESSION TO USR_APP
+OK    GRANT CREATE SESSION TO USR_ANALISTA
+OK    GRANT CREATE SESSION TO USR_AUDITOR
+OK    GRANT ROL_APP TO USR_APP
+OK    GRANT ROL_ANALISTA TO USR_ANALISTA
+OK    GRANT ROL_AUDITOR TO USR_AUDITOR
+---- 5. Politicas de auditoria (auditoria unificada) ----
+OK    AUDIT POLICY ORA_LOGON_FAILURES
+OK    AUDIT POLICY ORA_ACCOUNT_MGMT
+ERROR CREATE AUDIT POLICY POL_MODIF_VENTA_DESPACHO -> ORA-46358: La política de auditoría POL_MODIF_VENTA_DESPACHO ya existe.
+ERROR AUDIT POLICY POL_MODIF_VENTA_DESPACHO -> ORA-46373: La política de auditoría unificada 'POL_MODIF_VENTA_DESPACHO' debe tener al menos una opción de auditoría.
+---- 6. Revocar INHERIT PRIVILEGES de PUBLIC sobre COMB ----
+ERROR REVOKE INHERIT PRIVILEGES ON USER COMB FROM PUBLIC -> ORA-01927: No se puede revocar un privilegio si no lo ha otorgado.
+
+Procedimiento PL/SQL terminado correctamente.
+======================================================================
+VERIFICACION (guardar esta salida como evidencia DESPUES)
+======================================================================
+V-01 Usuarios nuevos y su perfil
+
+USERNAME                                                                                                                         ACCOUNT_STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------
+PROFILE                                                                                                                          CREATED 
+-------------------------------------------------------------------------------------------------------------------------------- --------
+COMB                                                                                                                             OPEN                             
+DEFAULT                                                                                                                          09/12/26
+
+USR_ANALISTA                                                                                                                     OPEN                             
+PERFIL_PROYECTO                                                                                                                  16/12/26
+
+USR_APP                                                                                                                          OPEN                             
+PERFIL_PROYECTO                                                                                                                  16/12/26
+
+USR_AUDITOR                                                                                                                      OPEN                             
+PERFIL_PROYECTO                                                                                                                  16/12/26
+
+
+V-02 Limites del perfil PERFIL_PROYECTO
+
+RESOURCE_NAME
+--------------------------------
+LIMIT                                                                                                                                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FAILED_LOGIN_ATTEMPTS            
+5                                                                                                                                                                                                       
+
+INACTIVE_ACCOUNT_TIME            
+120                                                                                                                                                                                                     
+
+PASSWORD_GRACE_TIME              
+5                                                                                                                                                                                                       
+
+PASSWORD_LIFE_TIME               
+90                                                                                                                                                                                                      
+
+PASSWORD_LOCK_TIME               
+1                                                                                                                                                                                                       
+
+PASSWORD_REUSE_MAX               
+20                                                                                                                                                                                                      
+
+PASSWORD_REUSE_TIME              
+365                                                                                                                                                                                                     
+
+PASSWORD_ROLLOVER_TIME           
+DEFAULT                                                                                                                                                                                                 
+
+PASSWORD_VERIFY_FUNCTION         
+ORA12C_VERIFY_FUNCTION                                                                                                                                                                                  
+
+
+9 filas seleccionadas. 
+
+V-03 Roles asignados a los usuarios nuevos
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+GRANTED_ROLE                                                                                                                    
+--------------------------------------------------------------------------------------------------------------------------------
+USR_ANALISTA                                                                                                                     
+ROL_ANALISTA                                                                                                                    
+
+USR_APP                                                                                                                          
+ROL_APP                                                                                                                         
+
+USR_AUDITOR                                                                                                                      
+ROL_AUDITOR                                                                                                                     
+
+
+V-04 Permisos sobre objetos de cada rol
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       PRIVILEGE                               
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+ROL_ANALISTA                                                                                                                     
+COMBUSTIBLE                                                                                                                      SELECT                                  
+
+ROL_ANALISTA                                                                                                                     
+ESTACION_SERVICIO                                                                                                                SELECT                                  
+
+ROL_ANALISTA                                                                                                                     
+TIPO_SERVICIO                                                                                                                    SELECT                                  
+
+ROL_ANALISTA                                                                                                                     
+TIPO_VEHICULO                                                                                                                    SELECT                                  
+
+ROL_ANALISTA                                                                                                                     
+V_PERSONA_ENMASCARADA                                                                                                            SELECT                                  
+
+ROL_ANALISTA                                                                                                                     
+V_VENTA_ANALISIS                                                                                                                 SELECT                                  
+
+ROL_APP                                                                                                                          
+COMBUSTIBLE                                                                                                                      SELECT                                  
+
+ROL_APP                                                                                                                          
+DISPENSADOR                                                                                                                      SELECT                                  
+
+ROL_APP                                                                                                                          
+ESTACION_SERVICIO                                                                                                                SELECT                                  
+
+ROL_APP                                                                                                                          
+PKG_OPERACIONES                                                                                                                  EXECUTE                                 
+
+ROL_APP                                                                                                                          
+SURTIDOR                                                                                                                         SELECT                                  
+
+ROL_APP                                                                                                                          
+TIPO_SERVICIO                                                                                                                    SELECT                                  
+
+ROL_APP                                                                                                                          
+TIPO_VEHICULO                                                                                                                    SELECT                                  
+
+ROL_AUDITOR                                                                                                                      
+ALERTA                                                                                                                           SELECT                                  
+
+ROL_AUDITOR                                                                                                                      
+AUDITORIA_DESPACHO                                                                                                               SELECT                                  
+
+ROL_AUDITOR                                                                                                                      
+AUDITORIA_GENERAL                                                                                                                SELECT                                  
+
+ROL_AUDITOR                                                                                                                      
+AUDITORIA_VENTA                                                                                                                  SELECT                                  
+
+ROL_AUDITOR                                                                                                                      
+V_USUARIO_SISTEMA_SEGURA                                                                                                         SELECT                                  
+
+
+18 filas seleccionadas. 
+
+V-05 Privilegios de sistema de los usuarios nuevos (solo CREATE SESSION)
+
+GRANTEE                                                                                                                          PRIVILEGE                               
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+USR_ANALISTA                                                                                                                     CREATE SESSION                          
+USR_APP                                                                                                                          CREATE SESSION                          
+USR_AUDITOR                                                                                                                      CREATE SESSION                          
+
+V-06 Politicas de auditoria activas
+
+POLICY_NAME                                                                                                                      ENABLED_OPTION
+-------------------------------------------------------------------------------------------------------------------------------- ---------------
+ENTITY_NAME                                                                                                                      ENTITY_ SUC FAI
+-------------------------------------------------------------------------------------------------------------------------------- ------- --- ---
+ORA_ACCOUNT_MGMT                                                                                                                 BY USER         
+ALL USERS                                                                                                                        USER    YES YES
+
+ORA_LOGON_FAILURES                                                                                                               BY USER         
+ALL USERS                                                                                                                        USER    YES YES
+
+POL_MODIF_VENTA_DESPACHO                                                                                                         BY USER         
+ALL USERS                                                                                                                        USER    YES YES
+
+
+V-07 PUBLIC ya no tiene INHERIT PRIVILEGES sobre COMB (debe ser sin filas)
+no se ha seleccionado ninguna fila

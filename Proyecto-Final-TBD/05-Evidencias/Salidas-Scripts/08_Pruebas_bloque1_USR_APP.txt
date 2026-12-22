@@ -1,0 +1,100 @@
+08 - BLOQUE 1 - Conexion USR_APP (incluye prueba 1.7 con PKG_API y 1.8 directo a PKG_OPERACIONES)
+Origen: salida real copiada de SQL Developer (archivo 08_Pruebas_Seguridad.sql), sin modificar. Fecha de ejecucion: 16/12/2026.
+============================================================
+USUARIO
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+USR_APP
+
+ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+ROL_APP
+
+Error que empieza en la línea: 28 del comando -
+SELECT * FROM COMB.VENTA
+Error en la línea de comandos : 28 Columna : 20
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "COMB"."VENTA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 31 del comando -
+SELECT * FROM COMB.PERSONA
+Error en la línea de comandos : 31 Columna : 20
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "COMB"."PERSONA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 34 del comando -
+DELETE FROM COMB.VENTA
+Error en la línea de comandos : 34 Columna : 18
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "COMB"."VENTA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+COMBUSTIBLES
+------------
+           5
+
+Estado=OK | Subvencionado: 10; internacional: 0 | venta=36
+
+Procedimiento PL/SQL terminado correctamente.
+DECLARE
+    *
+ERROR en la línea 1:
+ORA-06550: línea 4, columna 5:
+PLS-00201: el identificador 'COMB.PKG_OPERACIONES' se debe declarar
+ORA-06550: línea 4, columna 5:
+PL/SQL: Statement ignored
+
+https://docs.oracle.com/error-help/db/ora-06550/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-06550/
+https://docs.oracle.com/error-help/db/pls-00201/

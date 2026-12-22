@@ -1,0 +1,625 @@
+======================================================================
+A. EVIDENCIA CON EL USUARIO DEL PROYECTO
+======================================================================
+A-01 Quien soy, en que base y desde donde
+
+USUARIO
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CONTENEDOR
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BASE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+IP_CLIENTE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+AUTENTICACION                                                                                                                                                                                                               
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COMB                                                                                                                                                                                                                        
+FREEPDB1                                                                                                                                                                                                                    
+FREEPDB1                                                                                                                                                                                                                    
+172.18.0.1                                                                                                                                                                                                                  
+PASSWORD                                                                                                                                                                                                                    
+
+
+A-02 Roles que tiene mi usuario
+no se ha seleccionado ninguna fila
+A-03 Privilegios de sistema que tiene mi usuario (directos)
+
+PRIVILEGE                                ADM
+---------------------------------------- ---
+CREATE MATERIALIZED VIEW                 NO 
+CREATE PROCEDURE                         NO 
+CREATE SEQUENCE                          NO 
+CREATE SESSION                           NO 
+CREATE SYNONYM                           NO 
+CREATE TABLE                             NO 
+CREATE TRIGGER                           NO 
+CREATE TYPE                              NO 
+CREATE VIEW                              NO 
+
+9 filas seleccionadas. 
+
+A-04 Privilegios de sistema disponibles en la sesion (incluye los de roles)
+
+PRIVILEGE                               
+----------------------------------------
+CREATE MATERIALIZED VIEW
+CREATE PROCEDURE
+CREATE SEQUENCE
+CREATE SESSION
+CREATE SYNONYM
+CREATE TABLE
+CREATE TRIGGER
+CREATE TYPE
+CREATE VIEW
+
+9 filas seleccionadas. 
+
+A-05 Privilegios sobre objetos que mi usuario OTORGO a otros
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       PRIVILEGE                                GRA
+-------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------- ---
+PUBLIC                                                                                                                           
+COMB                                                                                                                             INHERIT PRIVILEGES                       NO 
+
+
+A-06 Privilegios sobre objetos de OTROS esquemas que mi usuario recibio
+no se ha seleccionado ninguna fila
+A-07 Cuenta, perfil y estado de mi usuario
+
+Error que empieza en la línea: 55 del comando -
+SELECT USERNAME, ACCOUNT_STATUS, PROFILE, EXPIRY_DATE, LOCK_DATE, CREATED
+  FROM USER_USERS
+Error en la línea de comandos : 55 Columna : 34
+Informe de error -
+Error SQL: ORA-00904: "PROFILE": identificador no válido
+
+https://docs.oracle.com/error-help/db/ora-00904/00904. 00000 -  "%s: invalid identifier"
+*Cause:    The identifier or column name entered was invalid.
+*Action:   Ensure the following
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00904/
+A-08 Objetos del esquema por tipo
+
+OBJECT_TYPE               CANTIDAD
+----------------------- ----------
+INDEX                           56
+LOB                              7
+PACKAGE                          1
+PACKAGE BODY                     1
+SEQUENCE                        26
+TABLE                           29
+TRIGGER                          2
+
+7 filas seleccionadas. 
+
+A-09 Objetos invalidos (debe ser 0)
+no se ha seleccionado ninguna fila
+A-10 Integridad: restricciones por tipo (P=PK, R=FK, U=UNIQUE, C=CHECK/NOT NULL)
+
+C   CANTIDAD
+- ----------
+C        177
+P         29
+R         47
+U         16
+
+A-11 Disparadores y su estado
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TRIGGERING_EVENT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+STATUS  
+--------
+TRG_DESPACHO_AUDITORIA                                                                                                           
+DESPACHO                                                                                                                         
+INSERT OR UPDATE                                                                                                                                                                                                            
+ENABLED 
+
+TRG_VENTA_AUDITORIA                                                                                                              
+VENTA                                                                                                                            
+INSERT OR UPDATE                                                                                                                                                                                                            
+ENABLED 
+
+
+A-12 Datos sensibles en el modelo (columnas a proteger)
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+DATA_TYPE                                                                                                                       
+--------------------------------------------------------------------------------------------------------------------------------
+AUDITORIA_GENERAL                                                                                                                
+IP_ORIGEN                                                                                                                        
+VARCHAR2                                                                                                                        
+
+PERSONA                                                                                                                          
+CORREO                                                                                                                           
+VARCHAR2                                                                                                                        
+
+PERSONA                                                                                                                          
+DIRECCION                                                                                                                        
+VARCHAR2                                                                                                                        
+
+PERSONA                                                                                                                          
+HUELLA_DIGITAL                                                                                                                   
+BLOB                                                                                                                            
+
+PERSONA                                                                                                                          
+TELEFONO                                                                                                                         
+VARCHAR2                                                                                                                        
+
+USUARIO_SISTEMA                                                                                                                  
+CLAVE_HASH                                                                                                                       
+VARCHAR2                                                                                                                        
+
+USUARIO_SISTEMA                                                                                                                  
+INTENTOS_FALLIDOS                                                                                                                
+NUMBER                                                                                                                          
+
+
+7 filas seleccionadas. 
+
+A-13 Columnas con cifrado de tabla/columna (TDE de columna). Sin filas = ninguna cifrada
+no se ha seleccionado ninguna fila
+A-14 Contrasenas guardadas en USUARIO_SISTEMA: nunca en texto claro
+
+NOMBRE_USUARIO                 ROL                  ESTADO               LARGO_CLAVE_GUARDADA NOTA                     
+------------------------------ -------------------- -------------------- -------------------- -------------------------
+admin1                         ADMIN                ACTIVO                                 31 EJEMPLO (no es hash real)
+operador1                      OPERADOR             ACTIVO                                 34 EJEMPLO (no es hash real)
+auditor1                       AUDITOR              ACTIVO                                 33 EJEMPLO (no es hash real)
+
+A-15 Usuarios del sistema bloqueados o con intentos fallidos
+
+NOMBRE_USUARIO                 ESTADO               INTENTOS_FALLIDOS FECHA_ULTIMO_ACCESO         FECHA_CA
+------------------------------ -------------------- ----------------- --------------------------- --------
+admin1                         ACTIVO                               0                             16/12/26
+operador1                      ACTIVO                               0                             16/12/26
+auditor1                       ACTIVO                               0                             16/12/26
+
+A-16 Auditoria de la aplicacion: acciones registradas por modulo
+no se ha seleccionado ninguna fila
+A-17 Prueba de trazabilidad: ventas sin registro de auditoria (debe ser 0 si los triggers existen)
+
+VENTAS_SIN_AUDITORIA
+--------------------
+                   0
+
+A-18 Prueba de integridad: ventas con combinacion de precio incoherente (debe ser 0)
+
+VENTAS_INCOHERENTES
+-------------------
+                  0
+
+======================================================================
+B. EVIDENCIA CON UN USUARIO ADMINISTRADOR (SYSTEM / SYS en FREEPDB1)
+======================================================================
+B-01 Version y modo de la base
+
+BANNER_FULL                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+
+
+Error que empieza en la línea: 123 del comando -
+SELECT NAME, OPEN_MODE, LOG_MODE FROM V$DATABASE
+Error en la línea de comandos : 123 Columna : 39
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$DATABASE" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 124 del comando -
+SELECT CON_ID, NAME, OPEN_MODE FROM V$PDBS
+Error en la línea de comandos : 124 Columna : 37
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$PDBS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-02 Todos los usuarios de la base y su estado
+
+Error que empieza en la línea: 128 del comando -
+SELECT USERNAME, ACCOUNT_STATUS, PROFILE, LOCK_DATE, EXPIRY_DATE, ORACLE_MAINTAINED
+  FROM DBA_USERS
+ ORDER BY ORACLE_MAINTAINED, USERNAME
+Error en la línea de comandos : 129 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-03 Usuarios NO internos de Oracle (los que hay que controlar)
+
+Error que empieza en la línea: 133 del comando -
+SELECT USERNAME, ACCOUNT_STATUS, PROFILE, CREATED
+  FROM DBA_USERS
+ WHERE ORACLE_MAINTAINED = 'N'
+ ORDER BY USERNAME
+Error en la línea de comandos : 134 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-04 Perfiles y limites de contrasena
+
+Error que empieza en la línea: 139 del comando -
+SELECT PROFILE, RESOURCE_NAME, LIMIT
+  FROM DBA_PROFILES
+ WHERE RESOURCE_TYPE = 'PASSWORD'
+ ORDER BY PROFILE, RESOURCE_NAME
+Error en la línea de comandos : 140 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_PROFILES" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-05 Usuarios con roles muy poderosos
+
+Error que empieza en la línea: 147 del comando -
+SELECT GRANTEE, GRANTED_ROLE, ADMIN_OPTION
+  FROM DBA_ROLE_PRIVS
+ WHERE GRANTED_ROLE IN ('DBA','SYSDBA','RESOURCE','CONNECT','EXP_FULL_DATABASE','IMP_FULL_DATABASE','DATAPUMP_EXP_FULL_DATABASE','DATAPUMP_IMP_FULL_DATABASE')
+   AND GRANTEE IN (SELECT USERNAME FROM DBA_USERS WHERE ORACLE_MAINTAINED = 'N')
+ ORDER BY GRANTEE, GRANTED_ROLE
+Error en la línea de comandos : 150 Columna : 41
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-06 Privilegios de sistema otorgados directamente a usuarios no internos
+
+Error que empieza en la línea: 154 del comando -
+SELECT GRANTEE, PRIVILEGE, ADMIN_OPTION
+  FROM DBA_SYS_PRIVS
+ WHERE GRANTEE IN (SELECT USERNAME FROM DBA_USERS WHERE ORACLE_MAINTAINED = 'N')
+ ORDER BY GRANTEE, PRIVILEGE
+Error en la línea de comandos : 156 Columna : 41
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-07 Privilegios otorgados a PUBLIC sobre objetos del proyecto (debe ser sin filas)
+
+Error que empieza en la línea: 160 del comando -
+SELECT OWNER, TABLE_NAME, PRIVILEGE
+  FROM DBA_TAB_PRIVS
+ WHERE GRANTEE = 'PUBLIC'
+   AND OWNER IN (SELECT USERNAME FROM DBA_USERS WHERE ORACLE_MAINTAINED = 'N')
+ ORDER BY OWNER, TABLE_NAME
+Error en la línea de comandos : 163 Columna : 39
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-08 Cuentas con contrasena por defecto conocida
+
+Error que empieza en la línea: 167 del comando -
+SELECT USERNAME, PRODUCT FROM DBA_USERS_WITH_DEFPWD ORDER BY USERNAME
+Error en la línea de comandos : 167 Columna : 31
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS_WITH_DEFPWD" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-09 Parametros relacionados con seguridad
+
+Error que empieza en la línea: 170 del comando -
+SELECT NAME, VALUE
+  FROM V$PARAMETER
+ WHERE NAME IN ('audit_trail','audit_sys_operations','remote_login_passwordfile',
+                'sec_case_sensitive_logon','os_authent_prefix','sec_max_failed_login_attempts',
+                'sec_return_server_release_banner','remote_os_authent','local_listener')
+ ORDER BY NAME
+Error en la línea de comandos : 171 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$PARAMETER" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-10 Estado de la auditoria unificada
+
+PARAMETER                                                        VALUE                                                           
+---------------------------------------------------------------- ----------------------------------------------------------------
+Unified Auditing                                                 TRUE                                                            
+
+
+Error que empieza en la línea: 179 del comando -
+SELECT POLICY_NAME, ENABLED_OPT, USER_NAME FROM AUDIT_UNIFIED_ENABLED_POLICIES ORDER BY POLICY_NAME
+Error en la línea de comandos : 179 Columna : 49
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-11 Intentos de conexion fallidos recientes (requiere auditoria unificada)
+
+Error que empieza en la línea: 182 del comando -
+SELECT EVENT_TIMESTAMP, DBUSERNAME, ACTION_NAME, RETURN_CODE, USERHOST
+  FROM UNIFIED_AUDIT_TRAIL
+ WHERE ACTION_NAME = 'LOGON' AND RETURN_CODE <> 0
+ ORDER BY EVENT_TIMESTAMP DESC
+ FETCH FIRST 20 ROWS ONLY
+Error en la línea de comandos : 183 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "AUDSYS"."UNIFIED_AUDIT_TRAIL" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-12 Cifrado de datos en reposo (TDE): billetera y tablespaces
+
+Error que empieza en la línea: 189 del comando -
+SELECT WRL_TYPE, STATUS, WALLET_TYPE FROM V$ENCRYPTION_WALLET
+Error en la línea de comandos : 189 Columna : 43
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$ENCRYPTION_WALLET" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 190 del comando -
+SELECT TABLESPACE_NAME, ENCRYPTED FROM DBA_TABLESPACES ORDER BY TABLESPACE_NAME
+Error en la línea de comandos : 190 Columna : 40
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_TABLESPACES" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-13 Respaldos conocidos por Oracle (RMAN); sin filas = no hay respaldos RMAN
+
+Error que empieza en la línea: 193 del comando -
+SELECT START_TIME, STATUS, INPUT_TYPE FROM V$RMAN_BACKUP_JOB_DETAILS ORDER BY START_TIME DESC FETCH FIRST 5 ROWS ONLY
+Error en la línea de comandos : 193 Columna : 44
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$RMAN_BACKUP_JOB_DETAILS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-14 Directorios de Data Pump disponibles (para respaldo logico)
+
+Error que empieza en la línea: 196 del comando -
+SELECT DIRECTORY_NAME, DIRECTORY_PATH FROM DBA_DIRECTORIES ORDER BY DIRECTORY_NAME
+Error en la línea de comandos : 196 Columna : 44
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_DIRECTORIES" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/

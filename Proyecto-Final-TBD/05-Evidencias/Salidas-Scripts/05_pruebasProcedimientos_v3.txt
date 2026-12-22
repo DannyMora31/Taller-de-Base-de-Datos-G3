@@ -1,0 +1,151 @@
+OK    V-01 estado
+OK    V-01 no hay segunda venta
+OK    V-01 tipo_precio
+OK    V-01 cantidad
+OK    V-01 monto_total
+OK    V-01 precio_unitario 3.74
+OK    V-01 id_regla_cupo = 1
+OK    V-01 id_regla_precio = 1
+OK    V-01 huella_verificada = 1
+OK    V-01 id_usuario = cajero 2
+OK    V-01 el trigger audito la venta (+1)
+OK    V-02a estado
+OK    V-02a tipo_precio
+OK    V-02a cantidad
+OK    V-02a monto_total
+OK    V-02b tipo_precio
+OK    V-02b cantidad
+FALLA V-02b monto_total | esperado=90.48 obtenido=83.79
+FALLA V-02b precio internacional 9.048 | esperado=9.048 obtenido=8.3791
+FALLA V-02b usa el precio diario del 08-dic (id 6) | esperado=6 obtenido=196
+OK    V-02b internacional lleva id_regla_cupo = 1
+OK    V-02b internacional sin regla de precio
+OK    V-02c tipo_precio
+OK    V-02c cantidad
+FALLA V-02c monto_total | esperado=45.24 obtenido=41.9
+OK    V-02c sin segunda venta
+OK    V-02d tipo_precio
+OK    V-02d cantidad
+OK    V-02d monto_total
+OK    V-02d sin segunda venta (cupo nuevo)
+OK    V-03 tipo_precio
+OK    V-03 cantidad
+FALLA V-03 monto_total | esperado=180.96 obtenido=167.58
+OK    V-03 huella_verificada = 0
+OK    V-03 lleva id_regla_cupo = 1
+OK    V-03 alerta SIN_HUELLA = 1
+OK    V-04a tipo_precio
+OK    V-04a cantidad
+FALLA V-04a monto_total | esperado=180.96 obtenido=167.58
+OK    V-04a sin cupo (id_regla_cupo NULL)
+OK    V-04a alerta COMPRADOR_NO_PROPIETARIO = 1
+OK    V-04b tipo_precio
+OK    V-04b cantidad
+OK    V-04b monto_total
+OK    V-04b usa cupo 1 del comprador
+OK    V-04b alerta COMPRADOR_NO_PROPIETARIO = 1
+OK    V-05 tipo_precio
+OK    V-05 cantidad
+FALLA V-05 monto_total | esperado=90.48 obtenido=83.79
+OK    V-05 sin cupo (el vehiculo no cuenta)
+OK    V-05 alerta PROPIETARIO_NO_COINCIDE en la placa = 1
+OK    V-06 tipo_precio
+OK    V-06 cantidad
+FALLA V-06 monto_total | esperado=121.8 obtenido=114.2
+FALLA V-06 precio diario de premium (id 3) | esperado=3 obtenido=592
+OK    V-06 sin id_regla_cupo
+OK    V-06 sin id_regla_precio
+OK    V-07a primera compra: sin alerta
+OK    V-07b segunda a 3 min en otro dispensador: alerta = 1
+OK    V-07c tercera a 20 min: no suma alerta (sigue 1)
+OK    V-08 estado RECHAZADA (carga mayor que el tanque)
+OK    V-08 no se creo venta
+OK    V-08 alerta CARGA_EXCEDE_TANQUE anclada a la placa = 1
+OK    V-09a tipo_precio
+OK    V-09a cantidad
+OK    V-09a monto_total
+OK    V-09a regla de cupo 4 (camion publico)
+OK    V-09a regla de precio 2 (diesel)
+OK    V-09b tipo_precio
+OK    V-09b cantidad
+OK    V-09b monto_total
+OK    V-09c tipo_precio
+OK    V-09c cantidad
+FALLA V-09c monto_total | esperado=487.2 obtenido=430.4
+FALLA V-09c precio diario diesel (id 4) | esperado=4 obtenido=790
+OK    V-10 tipo_precio
+OK    V-10 cantidad
+FALLA V-10 monto_total | esperado=111.36 obtenido=100.94
+FALLA V-10 precio diario GNV (id 5) | esperado=5 obtenido=988
+OK    V-10 sin id_regla_cupo
+OK    B-01a estado
+OK    B-01a tipo_precio
+OK    B-01a cantidad
+OK    B-01a monto_total
+OK    B-01a bidon: placa NULL
+OK    B-01a id_regla_bidon = 1
+OK    B-01a lleva id_regla_cupo = 1
+OK    B-01b estado
+OK    B-01b tipo_precio
+OK    B-01b cantidad
+OK    B-01b monto_total
+OK    B-01b2 tipo_precio
+OK    B-01b2 cantidad
+FALLA B-01b2 monto_total | esperado=226.2 obtenido=209.48
+OK    B-01c estado PARCIAL
+OK    B-01c tipo_precio
+OK    B-01c cantidad
+FALLA B-01c monto_total | esperado=135.72 obtenido=125.69
+OK    B-01c sin segunda venta
+OK    B-01c alerta BIDON_TOPE_EXCEDIDO = 1
+OK    B-01d estado RECHAZADA
+OK    B-01d no se creo venta
+OK    B-01d alerta BIDON_TOPE_EXCEDIDO = 2
+OK    B-01 total vendido en bidon = tope 60
+OK    B-02 tipo_precio
+OK    B-02 cantidad
+FALLA B-02 monto_total | esperado=90.48 obtenido=83.79
+OK    B-02 sin id_regla_cupo
+OK    B-02 id_regla_bidon = 1
+OK    B-03 estado RECHAZADA
+OK    B-03 no se creo venta
+OK    B-03 alerta BIDON_NO_PERMITIDO = 1
+OK    B-04 tipo_precio
+OK    B-04 cantidad
+FALLA B-04 monto_total | esperado=121.8 obtenido=114.2
+FALLA B-05 estado RECHAZADA | esperado=RECHAZADA obtenido=OK
+FALLA B-05 alerta BIDON_NO_PERMITIDO = 1 | esperado=1 obtenido=0
+OK    B-06 tipo_precio
+OK    B-06 cantidad
+FALLA B-06 monto_total | esperado=90.48 obtenido=83.79
+OK    B-06 sin id_regla_cupo
+OK    E-01 cantidad 0
+OK    E-02 dispensador inexistente
+OK    E-03 persona inexistente
+OK    E-04 vehiculo inexistente
+FALLA E-05 sin precio internacional debe fallar | esperado=-20010 obtenido=0
+OK    E-06 huella = 2
+OK    E-07 usuario NULL
+OK    E-08 usuario inexistente
+OK    E-09 usuario bloqueado
+OK    D-01 estado OK
+OK    D-01 el trigger audito el despacho (+1)
+OK    D-01 id_usuario = responsable 5
+OK    D-01 la auditoria guarda el CI de quien despacho
+OK    D-02 estado RECHAZADA
+OK    D-02 no se creo despacho
+OK    D-02 auditoria RECHAZO_CAPACIDAD_SURTIDOR (+1)
+OK    D-03 estado OK (venta previa libera espacio)
+OK    D-04 estado RECHAZADA por 1 litro
+OK    D-05 estado OK en el limite exacto
+OK    D-06 liquido sin cisterna
+OK    D-07 GNV por gasoducto: estado OK
+OK    D-07 despacho sin placa de cisterna
+OK    D-08 cantidad 0
+OK    D-09 surtidor sin ese combustible
+OK    D-10 cisterna inexistente
+------------------------------------------------------------
+RESULTADO: 125 OK, 21 FALLAS
+ROLLBACK ejecutado: no quedan datos de prueba.
+
+Procedimiento PL/SQL terminado correctamente.

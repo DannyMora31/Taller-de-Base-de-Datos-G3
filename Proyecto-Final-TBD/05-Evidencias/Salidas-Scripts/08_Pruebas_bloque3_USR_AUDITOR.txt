@@ -1,0 +1,56 @@
+08 - BLOQUE 3 - Conexion USR_AUDITOR
+Origen: salida real copiada de SQL Developer (archivo 08_Pruebas_Seguridad.sql), sin modificar. Fecha de ejecucion: 16/12/2026.
+============================================================
+USUARIO
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+USR_AUDITOR
+
+no se ha seleccionado ninguna fila
+
+NOMBRE_USUARIO                 ROL                  ESTADO
+------------------------------ -------------------- --------------------
+admin1                         ADMIN_SISTEMA        ACTIVO
+cajero1                        CAJERO               ACTIVO
+auditor1                       AUDITOR              ACTIVO
+supervisor1                    SUPERVISOR_ANH       ACTIVO
+despacho1                      RESP_DESPACHO        ACTIVO
+
+Error que empieza en la línea: 99 del comando -
+SELECT CLAVE_HASH FROM COMB.USUARIO_SISTEMA
+Error en la línea de comandos : 99 Columna : 29
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "COMB"."USUARIO_SISTEMA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 102 del comando -
+DELETE FROM COMB.AUDITORIA_GENERAL
+Error en la línea de comandos : 102 Columna : 18
+Informe de error -
+Error SQL: ORA-41900: Falta el privilegio DELETE en "COMB"."AUDITORIA_GENERAL"
+
+https://docs.oracle.com/error-help/db/ora-41900/41900. 00000 -  "missing %s privilege on \"%s\".\"%s\""
+*Cause:    An attempt was made to operate on an object for which the user did
+           not have the required privilege.
+*Action:   Perform the action after acquiring the required privileges.
+*Params:   1) privilege
+           2) owner_name: The name of the owner.
+           3) object_name: The name of the object.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-41900/

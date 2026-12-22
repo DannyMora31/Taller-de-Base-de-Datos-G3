@@ -1,0 +1,136 @@
+=== Pruebas PKG_API ===
+OK    L-01 generar_hash tiene el formato SHA256:sal:hash
+OK    L-01b dos hashes de la misma clave son distintos (sal)
+OK    L-02 login correcto -> OK y 1 fila
+OK    L-02b el nombre de usuario no distingue mayusculas
+OK    L-03 clave incorrecta -> CREDENCIALES y 0 filas
+OK    L-04 usuario inexistente -> CREDENCIALES
+OK    L-05 hash de ejemplo de 03 nunca valida
+OK    L-06 5 intentos fallidos -> BLOQUEADO
+OK    L-07 cuenta bloqueada no entra ni con la clave correcta
+OK    L-08 el bloqueo quedo auditado
+OK    S-01 admin lista USUARIOS
+OK    S-02 cajero NO lista USUARIOS (-20101)
+OK    S-03 auditor NO lista VENTAS (-20101)
+OK    S-04 auditor lista AUDITORIA
+OK    S-05 usuario inexistente -> -20100
+OK    S-06 conjunto desconocido -> error
+OK    S-07 cualquier rol lee catalogos (5 combustibles)
+OK    S-08 responsable ve solo su planta (1)
+OK    S-09 admin de estacion ve solo su estacion (1)
+OK    S-10 admin ve todas las estaciones (2)
+OK    S-11 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-12 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-13 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-14 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-15 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-16 todos los conjuntos permitidos al rol se consultan sin error
+OK    G-01 admin crea persona
+OK    G-02 persona duplicada -> ERROR con mensaje claro
+OK    G-03 cajero NO puede crear personas
+OK    G-04 cajero sin estacion -> ERROR
+OK    G-05 clave de menos de 8 caracteres -> ERROR
+OK    G-06 crea usuario cajero con estacion
+OK    G-07 el usuario creado puede iniciar sesion
+OK    G-08 admin inactiva un usuario
+OK    G-09 un usuario INACTIVO ya no puede usar la API (-20100)
+OK    G-10 admin registra precio internacional
+OK    G-11 la base calcula USD x TC = 8.7
+OK    G-12 crea nueva vigencia de precio
+OK    G-13 queda exactamente 1 regla de precio abierta
+OK    G-14 vigencia anterior a la abierta -> ERROR
+OK    G-15 cierra la vigencia
+OK    G-16 cerrar una regla ya cerrada -> ERROR
+OK    G-17 admin de estacion NO crea surtidor en otra estacion
+OK    G-18 admin de estacion crea surtidor en la suya
+OK    G-19 responsable registra existencia de su planta
+OK    G-20 responsable NO registra existencia de otra planta
+OK    G-21 entidad desconocida -> ERROR
+OK    O-01 cotizar: estado OK
+OK    O-02 cotizar: 30 L aceptados, 1 tramo
+OK    O-03 cotizar: cupo asignado 40 y disponible 40
+OK    O-04 cotizar NO guarda la venta
+OK    O-05 registrar_venta OK
+OK    O-06 la venta guarda el ID_USUARIO del cajero
+OK    O-07 tras vender 30, quedan 10 subvencionados (2 tramos)
+OK    O-08 responsable de despacho NO registra ventas (-20101)
+OK    O-09 admin NO registra ventas (-20101)
+OK    O-10 cajero NO registra despachos (-20101)
+OK    O-11 responsable NO despacha desde otra planta (-20102)
+FALLA O-12 responsable registra despacho de su planta RECHAZADA Supera la capacidad del surtidor. Existencia estimada: 37078.27, cantidad: 100, capacidad: 30000
+FALLA O-13 el despacho guarda el ID_USUARIO 0
+OK    O-14 consultar_cupo por placa: 1 persona, 1 vehiculo, 1 cupo, historial >= 1
+OK    O-15 consultar_cupo sin resultado devuelve cursores vacios
+OK    O-16 cajero NO consulta cupo (-20101)
+OK    O-17 el cajero ve solo sus ventas
+=== RESUMEN: 62 OK, 2 FALLAS ===
+
+Procedimiento PL/SQL terminado correctamente.
+=== Pruebas PKG_API ===
+OK    L-01 generar_hash tiene el formato SHA256:sal:hash
+OK    L-01b dos hashes de la misma clave son distintos (sal)
+OK    L-02 login correcto -> OK y 1 fila
+OK    L-02b el nombre de usuario no distingue mayusculas
+OK    L-03 clave incorrecta -> CREDENCIALES y 0 filas
+OK    L-04 usuario inexistente -> CREDENCIALES
+OK    L-05 hash de ejemplo de 03 nunca valida
+OK    L-06 5 intentos fallidos -> BLOQUEADO
+OK    L-07 cuenta bloqueada no entra ni con la clave correcta
+OK    L-08 el bloqueo quedo auditado
+OK    S-01 admin lista USUARIOS
+OK    S-02 cajero NO lista USUARIOS (-20101)
+OK    S-03 auditor NO lista VENTAS (-20101)
+OK    S-04 auditor lista AUDITORIA
+OK    S-05 usuario inexistente -> -20100
+OK    S-06 conjunto desconocido -> error
+OK    S-07 cualquier rol lee catalogos (5 combustibles)
+OK    S-08 responsable ve solo su planta (1)
+OK    S-09 admin de estacion ve solo su estacion (1)
+OK    S-10 admin ve todas las estaciones (2)
+OK    S-11 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-12 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-13 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-14 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-15 todos los conjuntos permitidos al rol se consultan sin error
+OK    S-16 todos los conjuntos permitidos al rol se consultan sin error
+OK    G-01 admin crea persona
+OK    G-02 persona duplicada -> ERROR con mensaje claro
+OK    G-03 cajero NO puede crear personas
+OK    G-04 cajero sin estacion -> ERROR
+OK    G-05 clave de menos de 8 caracteres -> ERROR
+OK    G-06 crea usuario cajero con estacion
+OK    G-07 el usuario creado puede iniciar sesion
+OK    G-08 admin inactiva un usuario
+OK    G-09 un usuario INACTIVO ya no puede usar la API (-20100)
+OK    G-10 admin registra precio internacional
+OK    G-11 la base calcula USD x TC = 8.7
+OK    G-12 crea nueva vigencia de precio
+OK    G-13 queda exactamente 1 regla de precio abierta
+OK    G-14 vigencia anterior a la abierta -> ERROR
+OK    G-15 cierra la vigencia
+OK    G-16 cerrar una regla ya cerrada -> ERROR
+OK    G-17 admin de estacion NO crea surtidor en otra estacion
+OK    G-18 admin de estacion crea surtidor en la suya
+OK    G-19 responsable registra existencia de su planta
+OK    G-20 responsable NO registra existencia de otra planta
+OK    G-21 entidad desconocida -> ERROR
+OK    O-01 cotizar: estado OK
+OK    O-02 cotizar: 30 L aceptados, 1 tramo
+OK    O-03 cotizar: cupo asignado 40 y disponible 40
+OK    O-04 cotizar NO guarda la venta
+OK    O-05 registrar_venta OK
+OK    O-06 la venta guarda el ID_USUARIO del cajero
+OK    O-07 tras vender 30, quedan 10 subvencionados (2 tramos)
+OK    O-08 responsable de despacho NO registra ventas (-20101)
+OK    O-09 admin NO registra ventas (-20101)
+OK    O-10 cajero NO registra despachos (-20101)
+OK    O-11 responsable NO despacha desde otra planta (-20102)
+OK    O-12 responsable registra despacho de su planta
+OK    O-13 el despacho guarda el ID_USUARIO
+OK    O-14 consultar_cupo por placa: 1 persona, 1 vehiculo, 1 cupo, historial >= 1
+OK    O-15 consultar_cupo sin resultado devuelve cursores vacios
+OK    O-16 cajero NO consulta cupo (-20101)
+OK    O-17 el cajero ve solo sus ventas
+=== RESUMEN: 64 OK, 0 FALLAS ===
+
+Procedimiento PL/SQL terminado correctamente.

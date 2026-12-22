@@ -1,0 +1,1562 @@
+======================================================================
+B. EVIDENCIA CON UN USUARIO ADMINISTRADOR (SYSTEM / SYS en FREEPDB1)
+======================================================================
+B-01 Version y modo de la base
+
+BANNER_FULL                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+
+
+Error que empieza en la línea: 123 del comando -
+SELECT NAME, OPEN_MODE, LOG_MODE FROM V$DATABASE
+Error en la línea de comandos : 123 Columna : 39
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$DATABASE" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 124 del comando -
+SELECT CON_ID, NAME, OPEN_MODE FROM V$PDBS
+Error en la línea de comandos : 124 Columna : 37
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$PDBS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-02 Todos los usuarios de la base y su estado
+
+Error que empieza en la línea: 128 del comando -
+SELECT USERNAME, ACCOUNT_STATUS, PROFILE, LOCK_DATE, EXPIRY_DATE, ORACLE_MAINTAINED
+  FROM DBA_USERS
+ ORDER BY ORACLE_MAINTAINED, USERNAME
+Error en la línea de comandos : 129 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-03 Usuarios NO internos de Oracle (los que hay que controlar)
+
+Error que empieza en la línea: 133 del comando -
+SELECT USERNAME, ACCOUNT_STATUS, PROFILE, CREATED
+  FROM DBA_USERS
+ WHERE ORACLE_MAINTAINED = 'N'
+ ORDER BY USERNAME
+Error en la línea de comandos : 134 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-04 Perfiles y limites de contrasena
+
+Error que empieza en la línea: 139 del comando -
+SELECT PROFILE, RESOURCE_NAME, LIMIT
+  FROM DBA_PROFILES
+ WHERE RESOURCE_TYPE = 'PASSWORD'
+ ORDER BY PROFILE, RESOURCE_NAME
+Error en la línea de comandos : 140 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_PROFILES" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-05 Usuarios con roles muy poderosos
+
+Error que empieza en la línea: 147 del comando -
+SELECT GRANTEE, GRANTED_ROLE, ADMIN_OPTION
+  FROM DBA_ROLE_PRIVS
+ WHERE GRANTED_ROLE IN ('DBA','SYSDBA','RESOURCE','CONNECT','EXP_FULL_DATABASE','IMP_FULL_DATABASE','DATAPUMP_EXP_FULL_DATABASE','DATAPUMP_IMP_FULL_DATABASE')
+   AND GRANTEE IN (SELECT USERNAME FROM DBA_USERS WHERE ORACLE_MAINTAINED = 'N')
+ ORDER BY GRANTEE, GRANTED_ROLE
+Error en la línea de comandos : 150 Columna : 41
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-06 Privilegios de sistema otorgados directamente a usuarios no internos
+
+Error que empieza en la línea: 154 del comando -
+SELECT GRANTEE, PRIVILEGE, ADMIN_OPTION
+  FROM DBA_SYS_PRIVS
+ WHERE GRANTEE IN (SELECT USERNAME FROM DBA_USERS WHERE ORACLE_MAINTAINED = 'N')
+ ORDER BY GRANTEE, PRIVILEGE
+Error en la línea de comandos : 156 Columna : 41
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-07 Privilegios otorgados a PUBLIC sobre objetos del proyecto (debe ser sin filas)
+
+Error que empieza en la línea: 160 del comando -
+SELECT OWNER, TABLE_NAME, PRIVILEGE
+  FROM DBA_TAB_PRIVS
+ WHERE GRANTEE = 'PUBLIC'
+   AND OWNER IN (SELECT USERNAME FROM DBA_USERS WHERE ORACLE_MAINTAINED = 'N')
+ ORDER BY OWNER, TABLE_NAME
+Error en la línea de comandos : 163 Columna : 39
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-08 Cuentas con contrasena por defecto conocida
+
+Error que empieza en la línea: 167 del comando -
+SELECT USERNAME, PRODUCT FROM DBA_USERS_WITH_DEFPWD ORDER BY USERNAME
+Error en la línea de comandos : 167 Columna : 31
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_USERS_WITH_DEFPWD" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-09 Parametros relacionados con seguridad
+
+Error que empieza en la línea: 170 del comando -
+SELECT NAME, VALUE
+  FROM V$PARAMETER
+ WHERE NAME IN ('audit_trail','audit_sys_operations','remote_login_passwordfile',
+                'sec_case_sensitive_logon','os_authent_prefix','sec_max_failed_login_attempts',
+                'sec_return_server_release_banner','remote_os_authent','local_listener')
+ ORDER BY NAME
+Error en la línea de comandos : 171 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$PARAMETER" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-10 Estado de la auditoria unificada
+
+PARAMETER                                                        VALUE                                                           
+---------------------------------------------------------------- ----------------------------------------------------------------
+Unified Auditing                                                 TRUE                                                            
+
+
+Error que empieza en la línea: 179 del comando -
+SELECT POLICY_NAME, ENABLED_OPT, USER_NAME FROM AUDIT_UNIFIED_ENABLED_POLICIES ORDER BY POLICY_NAME
+Error en la línea de comandos : 179 Columna : 49
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-11 Intentos de conexion fallidos recientes (requiere auditoria unificada)
+
+Error que empieza en la línea: 182 del comando -
+SELECT EVENT_TIMESTAMP, DBUSERNAME, ACTION_NAME, RETURN_CODE, USERHOST
+  FROM UNIFIED_AUDIT_TRAIL
+ WHERE ACTION_NAME = 'LOGON' AND RETURN_CODE <> 0
+ ORDER BY EVENT_TIMESTAMP DESC
+ FETCH FIRST 20 ROWS ONLY
+Error en la línea de comandos : 183 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "AUDSYS"."UNIFIED_AUDIT_TRAIL" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-12 Cifrado de datos en reposo (TDE): billetera y tablespaces
+
+Error que empieza en la línea: 189 del comando -
+SELECT WRL_TYPE, STATUS, WALLET_TYPE FROM V$ENCRYPTION_WALLET
+Error en la línea de comandos : 189 Columna : 43
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$ENCRYPTION_WALLET" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+
+Error que empieza en la línea: 190 del comando -
+SELECT TABLESPACE_NAME, ENCRYPTED FROM DBA_TABLESPACES ORDER BY TABLESPACE_NAME
+Error en la línea de comandos : 190 Columna : 40
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_TABLESPACES" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-13 Respaldos conocidos por Oracle (RMAN); sin filas = no hay respaldos RMAN
+
+Error que empieza en la línea: 193 del comando -
+SELECT START_TIME, STATUS, INPUT_TYPE FROM V$RMAN_BACKUP_JOB_DETAILS ORDER BY START_TIME DESC FETCH FIRST 5 ROWS ONLY
+Error en la línea de comandos : 193 Columna : 44
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."V_$RMAN_BACKUP_JOB_DETAILS" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+B-14 Directorios de Data Pump disponibles (para respaldo logico)
+
+Error que empieza en la línea: 196 del comando -
+SELECT DIRECTORY_NAME, DIRECTORY_PATH FROM DBA_DIRECTORIES ORDER BY DIRECTORY_NAME
+Error en la línea de comandos : 196 Columna : 44
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYS"."DBA_DIRECTORIES" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+======================================================================
+A. EVIDENCIA CON EL USUARIO DEL PROYECTO
+======================================================================
+A-01 Quien soy, en que base y desde donde
+
+USUARIO
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CONTENEDOR
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BASE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+IP_CLIENTE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+AUTENTICACION                                                                                                                                                                                                               
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SYSTEM                                                                                                                                                                                                                      
+FREEPDB1                                                                                                                                                                                                                    
+FREEPDB1                                                                                                                                                                                                                    
+172.18.0.1                                                                                                                                                                                                                  
+PASSWORD                                                                                                                                                                                                                    
+
+
+A-02 Roles que tiene mi usuario
+
+GRANTED_ROLE                                                                                                                     ADM DEF
+-------------------------------------------------------------------------------------------------------------------------------- --- ---
+AQ_ADMINISTRATOR_ROLE                                                                                                            YES YES
+DBA                                                                                                                              NO  YES
+
+A-03 Privilegios de sistema que tiene mi usuario (directos)
+
+PRIVILEGE                                ADM
+---------------------------------------- ---
+CREATE MATERIALIZED VIEW                 NO 
+CREATE TABLE                             NO 
+DEQUEUE ANY QUEUE                        YES
+ENQUEUE ANY QUEUE                        YES
+GLOBAL QUERY REWRITE                     NO 
+MANAGE ANY QUEUE                         YES
+SELECT ANY TABLE                         NO 
+UNLIMITED TABLESPACE                     NO 
+
+8 filas seleccionadas. 
+
+A-04 Privilegios de sistema disponibles en la sesion (incluye los de roles)
+
+PRIVILEGE                               
+----------------------------------------
+ADMINISTER ANY DATA GRANT
+ADMINISTER ANY SQL TUNING SET
+ADMINISTER DATABASE TRIGGER
+ADMINISTER FINE GRAINED AUDIT POLICY
+ADMINISTER REDACTION POLICY
+ADMINISTER RESOURCE MANAGER
+ADMINISTER ROW LEVEL SECURITY POLICY
+ADMINISTER SQL MANAGEMENT OBJECT
+ADMINISTER SQL TUNING SET
+ADVISOR
+ALTER ANY ANALYTIC VIEW
+ALTER ANY ASSEMBLY
+ALTER ANY ASSERTION
+ALTER ANY ATTRIBUTE DIMENSION
+ALTER ANY CLUSTER
+ALTER ANY CUBE
+ALTER ANY CUBE BUILD PROCESS
+ALTER ANY CUBE DIMENSION
+ALTER ANY DIMENSION
+ALTER ANY DOMAIN
+ALTER ANY EDITION
+ALTER ANY EVALUATION CONTEXT
+ALTER ANY HIERARCHY
+ALTER ANY INDEX
+ALTER ANY INDEXTYPE
+ALTER ANY LIBRARY
+ALTER ANY MATERIALIZED VIEW
+ALTER ANY MEASURE FOLDER
+ALTER ANY MINING MODEL
+ALTER ANY MLE
+ALTER ANY NOTIFICATION DIRECTIVE
+ALTER ANY OPERATOR
+ALTER ANY OUTLINE
+ALTER ANY PROCEDURE
+ALTER ANY PROPERTY GRAPH
+ALTER ANY ROLE
+ALTER ANY RULE
+ALTER ANY RULE SET
+ALTER ANY SEQUENCE
+ALTER ANY SQL PROFILE
+ALTER ANY SQL TRANSLATION PROFILE
+ALTER ANY TABLE
+ALTER ANY TRIGGER
+ALTER ANY TYPE
+ALTER ANY VALIDATION DIRECTIVE
+ALTER DATABASE
+ALTER END USER
+ALTER LOCKDOWN PROFILE
+ALTER PROFILE
+ALTER RESOURCE COST
+ALTER ROLLBACK SEGMENT
+ALTER SESSION
+ALTER SYSTEM
+ALTER TABLESPACE
+ALTER USER
+ANALYZE ANY
+ANALYZE ANY DICTIONARY
+AUDIT ANY
+AUDIT SYSTEM
+BACKUP ANY TABLE
+BECOME USER
+CHANGE NOTIFICATION
+CLEAR ALL LOCAL CONTEXTS
+COMMENT ANY MINING MODEL
+COMMENT ANY PROPERTY GRAPH
+COMMENT ANY TABLE
+CREATE ANALYTIC VIEW
+CREATE ANY ANALYTIC VIEW
+CREATE ANY ASSEMBLY
+CREATE ANY ASSERTION
+CREATE ANY ATTRIBUTE DIMENSION
+CREATE ANY CLUSTER
+CREATE ANY CONTEXT
+CREATE ANY CREDENTIAL
+CREATE ANY CUBE
+CREATE ANY CUBE BUILD PROCESS
+CREATE ANY CUBE DIMENSION
+CREATE ANY DATA GRANT
+CREATE ANY DATA PRIVILEGE
+CREATE ANY DIMENSION
+CREATE ANY DIRECTORY
+CREATE ANY DOMAIN
+CREATE ANY EDITION
+CREATE ANY END USER CONTEXT
+CREATE ANY EVALUATION CONTEXT
+CREATE ANY HIERARCHY
+CREATE ANY INDEX
+CREATE ANY INDEXTYPE
+CREATE ANY JOB
+CREATE ANY LIBRARY
+CREATE ANY MATERIALIZED VIEW
+CREATE ANY MEASURE FOLDER
+CREATE ANY MINING MODEL
+CREATE ANY MLE
+CREATE ANY NOTIFICATION DIRECTIVE
+CREATE ANY OPERATOR
+CREATE ANY OUTLINE
+CREATE ANY PROCEDURE
+CREATE ANY PROPERTY GRAPH
+CREATE ANY RULE
+CREATE ANY RULE SET
+CREATE ANY SEQUENCE
+CREATE ANY SQL PROFILE
+CREATE ANY SQL TRANSLATION PROFILE
+CREATE ANY SYNONYM
+CREATE ANY TABLE
+CREATE ANY TRIGGER
+CREATE ANY TYPE
+CREATE ANY VALIDATION DIRECTIVE
+CREATE ANY VIEW
+CREATE APPLICATION IDENTITY
+CREATE ASSEMBLY
+CREATE ASSERTION
+CREATE ATTRIBUTE DIMENSION
+CREATE CLUSTER
+CREATE CREDENTIAL
+CREATE CUBE
+CREATE CUBE BUILD PROCESS
+CREATE CUBE DIMENSION
+CREATE DATA GRANT
+CREATE DATA PRIVILEGE
+CREATE DATA ROLE
+CREATE DATABASE LINK
+CREATE DIMENSION
+CREATE DOMAIN
+CREATE END USER
+CREATE END USER CONTEXT
+CREATE END USER SECURITY CONTEXT
+CREATE EVALUATION CONTEXT
+CREATE EXTERNAL JOB
+CREATE HIERARCHY
+CREATE INDEXTYPE
+CREATE JOB
+CREATE LIBRARY
+CREATE LOCKDOWN PROFILE
+CREATE LOGICAL PARTITION TRACKING
+CREATE MATERIALIZED VIEW
+CREATE MEASURE FOLDER
+CREATE MINING MODEL
+CREATE MLE
+CREATE NOTIFICATION DIRECTIVE
+CREATE OPERATOR
+CREATE PLUGGABLE DATABASE
+CREATE PROCEDURE
+CREATE PROFILE
+CREATE PROPERTY GRAPH
+CREATE PUBLIC DATABASE LINK
+CREATE PUBLIC SYNONYM
+CREATE ROLE
+CREATE ROLLBACK SEGMENT
+CREATE RULE
+CREATE RULE SET
+CREATE SEQUENCE
+CREATE SESSION
+CREATE SQL TRANSLATION PROFILE
+CREATE SYNONYM
+CREATE TABLE
+CREATE TABLESPACE
+CREATE TRIGGER
+CREATE TYPE
+CREATE USER
+CREATE VIEW
+DEBUG ANY PROCEDURE
+DEBUG CONNECT ANY
+DEBUG CONNECT SESSION
+DELETE ANY CUBE DIMENSION
+DELETE ANY MEASURE FOLDER
+DELETE ANY TABLE
+DEQUEUE ANY QUEUE
+DROP ANY ANALYTIC VIEW
+DROP ANY ASSEMBLY
+DROP ANY ASSERTION
+DROP ANY ATTRIBUTE DIMENSION
+DROP ANY CLUSTER
+DROP ANY CONTEXT
+DROP ANY CUBE
+DROP ANY CUBE BUILD PROCESS
+DROP ANY CUBE DIMENSION
+DROP ANY DATA GRANT
+DROP ANY DATA PRIVILEGE
+DROP ANY DIMENSION
+DROP ANY DIRECTORY
+DROP ANY DOMAIN
+DROP ANY EDITION
+DROP ANY END USER CONTEXT
+DROP ANY EVALUATION CONTEXT
+DROP ANY HIERARCHY
+DROP ANY INDEX
+DROP ANY INDEXTYPE
+DROP ANY LIBRARY
+DROP ANY MATERIALIZED VIEW
+DROP ANY MEASURE FOLDER
+DROP ANY MINING MODEL
+DROP ANY MLE
+DROP ANY NOTIFICATION DIRECTIVE
+DROP ANY OPERATOR
+DROP ANY OUTLINE
+
+PRIVILEGE                               
+----------------------------------------
+DROP ANY PROCEDURE
+DROP ANY PROPERTY GRAPH
+DROP ANY ROLE
+DROP ANY RULE
+DROP ANY RULE SET
+DROP ANY SEQUENCE
+DROP ANY SQL PROFILE
+DROP ANY SQL TRANSLATION PROFILE
+DROP ANY SYNONYM
+DROP ANY TABLE
+DROP ANY TRIGGER
+DROP ANY TYPE
+DROP ANY VALIDATION DIRECTIVE
+DROP ANY VIEW
+DROP APPLICATION IDENTITY
+DROP DATA ROLE
+DROP END USER
+DROP LOCKDOWN PROFILE
+DROP LOGICAL PARTITION TRACKING
+DROP PROFILE
+DROP PUBLIC DATABASE LINK
+DROP PUBLIC SYNONYM
+DROP ROLLBACK SEGMENT
+DROP TABLESPACE
+DROP USER
+ENABLE DIAGNOSTICS
+ENQUEUE ANY QUEUE
+EXECUTE ANY ASSEMBLY
+EXECUTE ANY CLASS
+EXECUTE ANY DOMAIN
+EXECUTE ANY EVALUATION CONTEXT
+EXECUTE ANY INDEXTYPE
+EXECUTE ANY LIBRARY
+EXECUTE ANY OPERATOR
+EXECUTE ANY PROCEDURE
+EXECUTE ANY PROGRAM
+EXECUTE ANY RULE
+EXECUTE ANY RULE SET
+EXECUTE ANY TYPE
+EXECUTE ASSEMBLY
+EXECUTE DYNAMIC MLE
+EXEMPT REDACTION POLICY
+EXPORT FULL DATABASE
+FLASHBACK ANY TABLE
+FLASHBACK ARCHIVE ADMINISTER
+FORCE ANY TRANSACTION
+FORCE TRANSACTION
+GLOBAL QUERY REWRITE
+GRANT ANY DATA ROLE
+GRANT ANY OBJECT PRIVILEGE
+GRANT ANY PRIVILEGE
+GRANT ANY ROLE
+IMPORT FULL DATABASE
+INSERT ANY CUBE DIMENSION
+INSERT ANY MEASURE FOLDER
+INSERT ANY TABLE
+LOCK ANY TABLE
+LOGMINING
+MANAGE ANY QUEUE
+MANAGE SCHEDULER
+MANAGE TABLESPACE
+MERGE ANY VIEW
+ON COMMIT REFRESH
+QUERY REWRITE
+READ ANY PROPERTY GRAPH
+READ ANY TABLE
+REDEFINE ANY TABLE
+RESTRICTED SESSION
+RESUMABLE
+SELECT ANY CUBE
+SELECT ANY CUBE BUILD PROCESS
+SELECT ANY CUBE DIMENSION
+SELECT ANY DICTIONARY
+SELECT ANY END USER CONTEXT
+SELECT ANY MEASURE FOLDER
+SELECT ANY MINING MODEL
+SELECT ANY SEQUENCE
+SELECT ANY TABLE
+SELECT ANY TRANSACTION
+SET CONTAINER
+SET USE DATA GRANTS ONLY
+UNDER ANY TABLE
+UNDER ANY TYPE
+UNDER ANY VIEW
+UNLIMITED TABLESPACE
+UPDATE ANY CUBE
+UPDATE ANY CUBE BUILD PROCESS
+UPDATE ANY CUBE DIMENSION
+UPDATE ANY END USER CONTEXT
+UPDATE ANY TABLE
+USE ANY JOB RESOURCE
+USE ANY SQL TRANSLATION PROFILE
+
+289 filas seleccionadas. 
+
+A-05 Privilegios sobre objetos que mi usuario OTORGO a otros
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       PRIVILEGE                                GRA
+-------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------- ---
+PUBLIC                                                                                                                           
+HELP                                                                                                                             SELECT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$                                                                                                                              DELETE                                   NO 
+
+PUBLIC                                                                                                                           
+OL$                                                                                                                              INSERT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$                                                                                                                              SELECT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$                                                                                                                              UPDATE                                   NO 
+
+PUBLIC                                                                                                                           
+OL$HINTS                                                                                                                         DELETE                                   NO 
+
+PUBLIC                                                                                                                           
+OL$HINTS                                                                                                                         INSERT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$HINTS                                                                                                                         SELECT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$HINTS                                                                                                                         UPDATE                                   NO 
+
+PUBLIC                                                                                                                           
+OL$NODES                                                                                                                         DELETE                                   NO 
+
+PUBLIC                                                                                                                           
+OL$NODES                                                                                                                         INSERT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$NODES                                                                                                                         SELECT                                   NO 
+
+PUBLIC                                                                                                                           
+OL$NODES                                                                                                                         UPDATE                                   NO 
+
+PUBLIC                                                                                                                           
+PRODUCT_PRIVS                                                                                                                    READ                                     NO 
+
+SELECT_CATALOG_ROLE                                                                                                              
+SCHEDULER_JOB_ARGS                                                                                                               SELECT                                   NO 
+
+SELECT_CATALOG_ROLE                                                                                                              
+SCHEDULER_JOB_ARGS_TBL                                                                                                           SELECT                                   NO 
+
+SELECT_CATALOG_ROLE                                                                                                              
+SCHEDULER_PROGRAM_ARGS                                                                                                           SELECT                                   NO 
+
+SELECT_CATALOG_ROLE                                                                                                              
+SCHEDULER_PROGRAM_ARGS_TBL                                                                                                       SELECT                                   NO 
+
+
+18 filas seleccionadas. 
+
+A-06 Privilegios sobre objetos de OTROS esquemas que mi usuario recibio
+
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       PRIVILEGE                               
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+SYS                                                                                                                              
+CHECK_UPGRADE                                                                                                                    EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_ALERT                                                                                                                       EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_AQ                                                                                                                          EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_AQADM                                                                                                                       EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_AQELM                                                                                                                       EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_AQ_IMPORT_INTERNAL                                                                                                          EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_LOGMNR_INTERNAL                                                                                                             EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_RULE_EXIMP                                                                                                                  EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_SYS_ERROR                                                                                                                   EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_SYSTEM                                                                                                                      EXECUTE                                 
+
+SYS                                                                                                                              
+DBMS_TRANSFORM_EXIMP                                                                                                             EXECUTE                                 
+
+SYS                                                                                                                              
+JAVASCRIPT                                                                                                                       EXECUTE                                 
+
+SYS                                                                                                                              
+LOGMNR_DICT_CACHE                                                                                                                EXECUTE                                 
+
+SYS                                                                                                                              
+LOGMNR_GET_GT_PROTOCOL                                                                                                           EXECUTE                                 
+
+SYS                                                                                                                              
+LOGMNR_GTCS_SUPPORT                                                                                                              SELECT                                  
+
+SYS                                                                                                                              
+LOGMNR_GTLO3                                                                                                                     EXECUTE                                 
+
+SYS                                                                                                                              
+LOGMNR_GTLO3_23_10                                                                                                               EXECUTE                                 
+
+SYS                                                                                                                              
+ORA$BASE                                                                                                                         USE                                     
+
+SYS                                                                                                                              
+SYS_GROUP                                                                                                                        EXECUTE                                 
+
+SYS                                                                                                                              
+WASM                                                                                                                             EXECUTE                                 
+
+XDB                                                                                                                              
+XDB$ACL                                                                                                                          SELECT                                  
+
+XDB                                                                                                                              
+XDB$ACL                                                                                                                          UPDATE                                  
+
+XDB                                                                                                                              
+XDB$ACL                                                                                                                          DELETE                                  
+
+XDB                                                                                                                              
+XDB$ACL                                                                                                                          INSERT                                  
+
+XDB                                                                                                                              
+XDB$CHECKOUTS                                                                                                                    SELECT                                  
+
+XDB                                                                                                                              
+XDB$CHECKOUTS                                                                                                                    DELETE                                  
+
+XDB                                                                                                                              
+XDB$CHECKOUTS                                                                                                                    INSERT                                  
+
+XDB                                                                                                                              
+XDB$CHECKOUTS                                                                                                                    UPDATE                                  
+
+XDB                                                                                                                              
+XDB$CONFIG                                                                                                                       INSERT                                  
+
+XDB                                                                                                                              
+XDB$CONFIG                                                                                                                       DELETE                                  
+
+XDB                                                                                                                              
+XDB$CONFIG                                                                                                                       UPDATE                                  
+
+XDB                                                                                                                              
+XDB$CONFIG                                                                                                                       SELECT                                  
+
+XDB                                                                                                                              
+XDB$D_LINK                                                                                                                       DELETE                                  
+
+XDB                                                                                                                              
+XDB$D_LINK                                                                                                                       INSERT                                  
+
+XDB                                                                                                                              
+XDB$D_LINK                                                                                                                       SELECT                                  
+
+XDB                                                                                                                              
+XDB$D_LINK                                                                                                                       UPDATE                                  
+
+XDB                                                                                                                              
+XDB$H_INDEX                                                                                                                      DELETE                                  
+
+XDB                                                                                                                              
+XDB$H_INDEX                                                                                                                      SELECT                                  
+
+XDB                                                                                                                              
+XDB$H_INDEX                                                                                                                      INSERT                                  
+
+XDB                                                                                                                              
+XDB$H_INDEX                                                                                                                      UPDATE                                  
+
+XDB                                                                                                                              
+XDB$H_LINK                                                                                                                       UPDATE                                  
+
+XDB                                                                                                                              
+XDB$H_LINK                                                                                                                       SELECT                                  
+
+XDB                                                                                                                              
+XDB$H_LINK                                                                                                                       DELETE                                  
+
+XDB                                                                                                                              
+XDB$H_LINK                                                                                                                       INSERT                                  
+
+XDB                                                                                                                              
+XDB$NLOCKS                                                                                                                       UPDATE                                  
+
+XDB                                                                                                                              
+XDB$NLOCKS                                                                                                                       INSERT                                  
+
+XDB                                                                                                                              
+XDB$NLOCKS                                                                                                                       DELETE                                  
+
+XDB                                                                                                                              
+XDB$NLOCKS                                                                                                                       SELECT                                  
+
+XDB                                                                                                                              
+XDB$RESCONFIG                                                                                                                    UPDATE                                  
+
+XDB                                                                                                                              
+XDB$RESCONFIG                                                                                                                    SELECT                                  
+
+XDB                                                                                                                              
+XDB$RESCONFIG                                                                                                                    INSERT                                  
+
+XDB                                                                                                                              
+XDB$RESCONFIG                                                                                                                    DELETE                                  
+
+XDB                                                                                                                              
+XDB$RESOURCE                                                                                                                     DELETE                                  
+
+XDB                                                                                                                              
+XDB$RESOURCE                                                                                                                     INSERT                                  
+
+XDB                                                                                                                              
+XDB$RESOURCE                                                                                                                     UPDATE                                  
+
+XDB                                                                                                                              
+XDB$RESOURCE                                                                                                                     SELECT                                  
+
+XDB                                                                                                                              
+XDB$TSETMAP                                                                                                                      DELETE                                  
+
+XDB                                                                                                                              
+X$PT2V2IG82SN0RSPV0OW8JDF68MH7                                                                                                   SELECT                                  
+
+XDB                                                                                                                              
+X$PT2V2IG82SN0RSPV0OW8JDF68MH7                                                                                                   INSERT                                  
+
+XDB                                                                                                                              
+X$PT2V2IG82SN0RSPV0OW8JDF68MH7                                                                                                   DELETE                                  
+
+XDB                                                                                                                              
+X$PT2V2IG82SN0RSPV0OW8JDF68MH7                                                                                                   UPDATE                                  
+
+
+61 filas seleccionadas. 
+
+A-07 Cuenta, perfil y estado de mi usuario
+
+USERNAME                                                                                                                         ACCOUNT_STATUS                   EXPIRY_D LOCK_DAT CREATED 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------- -------- -------- --------
+SYSTEM                                                                                                                           OPEN                                               17/10/26
+
+A-08 Objetos del esquema por tipo
+
+OBJECT_TYPE               CANTIDAD
+----------------------- ----------
+INDEX                           30
+LOB                              3
+SEQUENCE                         2
+SYNONYM                         13
+TABLE                           31
+VIEW                            10
+
+6 filas seleccionadas. 
+
+A-09 Objetos invalidos (debe ser 0)
+no se ha seleccionado ninguna fila
+A-10 Integridad: restricciones por tipo (P=PK, R=FK, U=UNIQUE, C=CHECK/NOT NULL)
+
+C   CANTIDAD
+- ----------
+C         85
+P         16
+R         15
+U          1
+
+A-11 Disparadores y su estado
+no se ha seleccionado ninguna fila
+A-12 Datos sensibles en el modelo (columnas a proteger)
+no se ha seleccionado ninguna fila
+A-13 Columnas con cifrado de tabla/columna (TDE de columna). Sin filas = ninguna cifrada
+no se ha seleccionado ninguna fila
+A-14 Contrasenas guardadas en USUARIO_SISTEMA: nunca en texto claro
+
+Error que empieza en la línea: 91 del comando -
+SELECT NOMBRE_USUARIO, ROL, ESTADO, LENGTH(CLAVE_HASH) AS largo_clave_guardada,
+       CASE WHEN CLAVE_HASH LIKE 'HASH_EJEMPLO%' THEN 'EJEMPLO (no es hash real)' ELSE 'revisar' END AS nota
+  FROM USUARIO_SISTEMA
+ ORDER BY ID_USUARIO
+Error en la línea de comandos : 93 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYSTEM"."USUARIO_SISTEMA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+A-15 Usuarios del sistema bloqueados o con intentos fallidos
+
+Error que empieza en la línea: 97 del comando -
+SELECT NOMBRE_USUARIO, ESTADO, INTENTOS_FALLIDOS, FECHA_ULTIMO_ACCESO, FECHA_CAMBIO_CLAVE
+  FROM USUARIO_SISTEMA
+ ORDER BY ID_USUARIO
+Error en la línea de comandos : 98 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYSTEM"."USUARIO_SISTEMA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+A-16 Auditoria de la aplicacion: acciones registradas por modulo
+
+Error que empieza en la línea: 102 del comando -
+SELECT MODULO, ACCION, COUNT(*) AS cantidad
+  FROM AUDITORIA_GENERAL
+ GROUP BY MODULO, ACCION
+ ORDER BY MODULO, ACCION
+Error en la línea de comandos : 103 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYSTEM"."AUDITORIA_GENERAL" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+A-17 Prueba de trazabilidad: ventas sin registro de auditoria (debe ser 0 si los triggers existen)
+
+Error que empieza en la línea: 108 del comando -
+SELECT COUNT(*) AS ventas_sin_auditoria
+  FROM VENTA v
+ WHERE NOT EXISTS (SELECT 1 FROM AUDITORIA_VENTA a WHERE a.ID_VENTA = v.ID_VENTA)
+Error en la línea de comandos : 109 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYSTEM"."VENTA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+A-18 Prueba de integridad: ventas con combinacion de precio incoherente (debe ser 0)
+
+Error que empieza en la línea: 113 del comando -
+SELECT COUNT(*) AS ventas_incoherentes
+  FROM VENTA
+ WHERE (TIPO_PRECIO = 'SUBVENCIONADO' AND HUELLA_VERIFICADA <> 1)
+    OR (TIPO_PRECIO = 'INTERNACIONAL' AND ID_PRECIO_DIARIO IS NULL)
+Error en la línea de comandos : 114 Columna : 8
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "SYSTEM"."VENTA" no existe
+
+https://docs.oracle.com/error-help/db/ora-00942/00942. 00000 -  "table or view%s does not exist"
+*Cause:    The specified table or view did not exist, or a synonym
+           pointed to a table or view that did not exist.
+           To find existing user tables and views, query the
+           ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+           privileges may be required to access the table. If an
+           application returned this message, then the table that the
+           application tried to access did not exist in the database, or
+           the application did not have access to it.
+*Action:   Check each of the following
+           - The spelling of the table or view name is correct.
+           - The referenced table or view name does exist.
+           - The synonym points to an existing table or view.
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00942/
+======================================================================
+B. EVIDENCIA CON UN USUARIO ADMINISTRADOR (SYSTEM / SYS en FREEPDB1)
+======================================================================
+B-01 Version y modo de la base
+
+BANNER_FULL                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+
+
+NAME      OPEN_MODE            LOG_MODE    
+--------- -------------------- ------------
+FREE      READ WRITE           NOARCHIVELOG
+
+
+    CON_ID NAME                                                                                                                             OPEN_MODE 
+---------- -------------------------------------------------------------------------------------------------------------------------------- ----------
+         3 FREEPDB1                                                                                                                         READ WRITE
+
+B-02 Todos los usuarios de la base y su estado
+
+USERNAME                                                                                                                         ACCOUNT_STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------
+PROFILE                                                                                                                          LOCK_DAT EXPIRY_D O
+-------------------------------------------------------------------------------------------------------------------------------- -------- -------- -
+COMB                                                                                                                             OPEN                             
+DEFAULT                                                                                                                                            N
+
+PDBADMIN                                                                                                                         OPEN                             
+DEFAULT                                                                                                                                            N
+
+ANONYMOUS                                                                                                                        LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+APPQOSSYS                                                                                                                        LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+AUDSYS                                                                                                                           LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+BAASSYS                                                                                                                          LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+CTXSYS                                                                                                                           LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+DBSFWUSER                                                                                                                        LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+DBSNMP                                                                                                                           LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+DGPDB_INT                                                                                                                        LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+DIP                                                                                                                              LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+DVF                                                                                                                              LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+DVSYS                                                                                                                            LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+GGSHAREDCAP                                                                                                                      LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+GGSYS                                                                                                                            LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+GSMADMIN_INTERNAL                                                                                                                LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+GSMCATUSER                                                                                                                       LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+GSMUSER                                                                                                                          LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+LBACSYS                                                                                                                          LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+MDDATA                                                                                                                           LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+MDSYS                                                                                                                            LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+OUTLN                                                                                                                            LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+REMOTE_SCHEDULER_AGENT                                                                                                           LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+SYS                                                                                                                              OPEN                             
+DEFAULT                                                                                                                                            Y
+
+SYSBACKUP                                                                                                                        LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+SYSDG                                                                                                                            LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+SYSKM                                                                                                                            LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+SYSRAC                                                                                                                           OPEN                             
+DEFAULT                                                                                                                                            Y
+
+SYSTEM                                                                                                                           OPEN                             
+DEFAULT                                                                                                                                            Y
+
+SYS$UMF                                                                                                                          LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+VECSYS                                                                                                                           LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+XDB                                                                                                                              LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+XS$NULL                                                                                                                          LOCKED                           
+DEFAULT                                                                                                                          17/10/26          Y
+
+
+33 filas seleccionadas. 
+
+B-03 Usuarios NO internos de Oracle (los que hay que controlar)
+
+USERNAME                                                                                                                         ACCOUNT_STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------
+PROFILE                                                                                                                          CREATED 
+-------------------------------------------------------------------------------------------------------------------------------- --------
+COMB                                                                                                                             OPEN                             
+DEFAULT                                                                                                                          09/12/26
+
+PDBADMIN                                                                                                                         OPEN                             
+DEFAULT                                                                                                                          17/11/26
+
+
+B-04 Perfiles y limites de contrasena
+
+PROFILE                                                                                                                          RESOURCE_NAME
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------
+LIMIT                                                                                                                                                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DEFAULT                                                                                                                          FAILED_LOGIN_ATTEMPTS            
+UNLIMITED                                                                                                                                                                                                                   
+
+DEFAULT                                                                                                                          INACTIVE_ACCOUNT_TIME            
+365                                                                                                                                                                                                                         
+
+DEFAULT                                                                                                                          PASSWORD_GRACE_TIME              
+7                                                                                                                                                                                                                           
+
+DEFAULT                                                                                                                          PASSWORD_LIFE_TIME               
+UNLIMITED                                                                                                                                                                                                                   
+
+DEFAULT                                                                                                                          PASSWORD_LOCK_TIME               
+1                                                                                                                                                                                                                           
+
+DEFAULT                                                                                                                          PASSWORD_REUSE_MAX               
+UNLIMITED                                                                                                                                                                                                                   
+
+DEFAULT                                                                                                                          PASSWORD_REUSE_TIME              
+UNLIMITED                                                                                                                                                                                                                   
+
+DEFAULT                                                                                                                          PASSWORD_ROLLOVER_TIME           
+0                                                                                                                                                                                                                           
+
+DEFAULT                                                                                                                          PASSWORD_VERIFY_FUNCTION         
+NULL                                                                                                                                                                                                                        
+
+ORA_CIS_PROFILE                                                                                                                  FAILED_LOGIN_ATTEMPTS            
+5                                                                                                                                                                                                                           
+
+ORA_CIS_PROFILE                                                                                                                  INACTIVE_ACCOUNT_TIME            
+120                                                                                                                                                                                                                         
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_GRACE_TIME              
+5                                                                                                                                                                                                                           
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_LIFE_TIME               
+90                                                                                                                                                                                                                          
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_LOCK_TIME               
+1                                                                                                                                                                                                                           
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_REUSE_MAX               
+20                                                                                                                                                                                                                          
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_REUSE_TIME              
+365                                                                                                                                                                                                                         
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_ROLLOVER_TIME           
+DEFAULT                                                                                                                                                                                                                     
+
+ORA_CIS_PROFILE                                                                                                                  PASSWORD_VERIFY_FUNCTION         
+ORA12C_VERIFY_FUNCTION                                                                                                                                                                                                      
+
+ORA_STIG_PROFILE                                                                                                                 FAILED_LOGIN_ATTEMPTS            
+3                                                                                                                                                                                                                           
+
+ORA_STIG_PROFILE                                                                                                                 INACTIVE_ACCOUNT_TIME            
+35                                                                                                                                                                                                                          
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_GRACE_TIME              
+0                                                                                                                                                                                                                           
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_LIFE_TIME               
+35                                                                                                                                                                                                                          
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_LOCK_TIME               
+UNLIMITED                                                                                                                                                                                                                   
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_REUSE_MAX               
+5                                                                                                                                                                                                                           
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_REUSE_TIME              
+175                                                                                                                                                                                                                         
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_ROLLOVER_TIME           
+DEFAULT                                                                                                                                                                                                                     
+
+ORA_STIG_PROFILE                                                                                                                 PASSWORD_VERIFY_FUNCTION         
+ORA12C_STIG_VERIFY_FUNCTION                                                                                                                                                                                                 
+
+
+27 filas seleccionadas. 
+
+B-05 Usuarios con roles muy poderosos
+no se ha seleccionado ninguna fila
+B-06 Privilegios de sistema otorgados directamente a usuarios no internos
+
+GRANTEE                                                                                                                          PRIVILEGE                                ADM
+-------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------- ---
+COMB                                                                                                                             CREATE MATERIALIZED VIEW                 NO 
+COMB                                                                                                                             CREATE PROCEDURE                         NO 
+COMB                                                                                                                             CREATE SEQUENCE                          NO 
+COMB                                                                                                                             CREATE SESSION                           NO 
+COMB                                                                                                                             CREATE SYNONYM                           NO 
+COMB                                                                                                                             CREATE TABLE                             NO 
+COMB                                                                                                                             CREATE TRIGGER                           NO 
+COMB                                                                                                                             CREATE TYPE                              NO 
+COMB                                                                                                                             CREATE VIEW                              NO 
+
+9 filas seleccionadas. 
+
+B-07 Privilegios otorgados a PUBLIC sobre objetos del proyecto (debe ser sin filas)
+no se ha seleccionado ninguna fila
+B-08 Cuentas con contrasena por defecto conocida
+no se ha seleccionado ninguna fila
+B-09 Parametros relacionados con seguridad
+
+NAME
+--------------------------------------------------------------------------------
+VALUE                                                                                                                                                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+audit_sys_operations                                                             
+FALSE                                                                                                                                                                                                                       
+
+audit_trail                                                                      
+NONE                                                                                                                                                                                                                        
+
+local_listener                                                                   
+                                                                                                                                                                                                                            
+
+os_authent_prefix                                                                
+ops$                                                                                                                                                                                                                        
+
+remote_login_passwordfile                                                        
+EXCLUSIVE                                                                                                                                                                                                                   
+
+sec_max_failed_login_attempts                                                    
+3                                                                                                                                                                                                                           
+
+sec_return_server_release_banner                                                 
+FALSE                                                                                                                                                                                                                       
+
+
+7 filas seleccionadas. 
+
+B-10 Estado de la auditoria unificada
+
+PARAMETER                                                        VALUE                                                           
+---------------------------------------------------------------- ----------------------------------------------------------------
+Unified Auditing                                                 TRUE                                                            
+
+
+Error que empieza en la línea: 180 del comando -
+SELECT POLICY_NAME, ENABLED_OPT, USER_NAME FROM AUDIT_UNIFIED_ENABLED_POLICIES ORDER BY POLICY_NAME
+Error en la línea de comandos : 180 Columna : 34
+Informe de error -
+Error SQL: ORA-00904: "USER_NAME": identificador no válido
+
+https://docs.oracle.com/error-help/db/ora-00904/00904. 00000 -  "%s: invalid identifier"
+*Cause:    The identifier or column name entered was invalid.
+*Action:   Ensure the following
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00904/
+B-11 Intentos de conexion fallidos recientes (requiere auditoria unificada)
+no se ha seleccionado ninguna fila
+B-12 Cifrado de datos en reposo (TDE): billetera y tablespaces
+
+WRL_TYPE             STATUS                         WALLET_TYPE         
+-------------------- ------------------------------ --------------------
+FILE                 NOT_AVAILABLE                  UNKNOWN             
+
+
+TABLESPACE_NAME                ENC
+------------------------------ ---
+SYSAUX                         NO 
+SYSTEM                         NO 
+TBS_COMBUSTIBLE                NO 
+TEMP                           NO 
+UNDOTBS1                       NO 
+USERS                          NO 
+
+6 filas seleccionadas. 
+
+B-13 Respaldos conocidos por Oracle (RMAN); sin filas = no hay respaldos RMAN
+no se ha seleccionado ninguna fila
+B-14 Directorios de Data Pump disponibles (para respaldo logico)
+
+DIRECTORY_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+DIRECTORY_PATH                                                                                                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DATA_PUMP_DIR                                                                                                                    
+/opt/oracle/admin/FREE/dpdump/607EBFACC4F711ACE0636402000AF6AF                                                                                                                                                              
+
+DBMS_OPTIM_ADMINDIR                                                                                                              
+/opt/oracle/product/26ai/dbhomeFree/rdbms/admin                                                                                                                                                                             
+
+DBMS_OPTIM_LOGDIR                                                                                                                
+/opt/oracle/product/26ai/dbhomeFree/cfgtoollogs                                                                                                                                                                             
+
+JAVA$JOX$CUJS$DIRECTORY$                                                                                                         
+/opt/oracle/product/26ai/dbhomeFree/javavm/admin/                                                                                                                                                                           
+
+OPATCH_INST_DIR                                                                                                                  
+/opt/oracle/product/26ai/dbhomeFree/OPatch                                                                                                                                                                                  
+
+OPATCH_LOG_DIR                                                                                                                   
+/opt/oracle/product/26ai/dbhomeFree/rdbms/log                                                                                                                                                                               
+
+OPATCH_SCRIPT_DIR                                                                                                                
+/opt/oracle/product/26ai/dbhomeFree/QOpatch                                                                                                                                                                                 
+
+ORACLE_BASE                                                                                                                      
+/opt/oracle                                                                                                                                                                                                                 
+
+ORACLE_HOME                                                                                                                      
+/opt/oracle/product/26ai/dbhomeFree                                                                                                                                                                                         
+
+SDO_DIR_ADMIN                                                                                                                    
+/opt/oracle/product/26ai/dbhomeFree/md/admin                                                                                                                                                                                
+
+XMLDIR                                                                                                                           
+/opt/oracle/product/26ai/dbhomeFree/rdbms/xml                                                                                                                                                                               
+
+XSDDIR                                                                                                                           
+/opt/oracle/product/26ai/dbhomeFree/rdbms/xml/schema                                                                                                                                                                        
+
+
+12 filas seleccionadas. 
+

@@ -1,0 +1,99 @@
+============================================================================
+EVIDENCIA: Ejecucion de los scripts 24a, 24b y 25 (mejoras de la interfaz)
+Proyecto: Sistema inteligente de control del abastecimiento de combustibles (Taller de Base de Datos, G3)
+Fecha de ejecucion: 2026-12-19 (hora de La Paz, aprox. 16:50)
+Base: Oracle 26ai Free, PDB FREEPDB1, usuario COMB (SQL Developer)
+Scripts: 24a_PKG_OPERACIONES_v2.sql, 24b_PKG_API_v2.sql, 25_Pruebas_Mejoras.sql
+Transcripcion de la salida entregada por el equipo. El script 25 termina con ROLLBACK (no deja datos).
+============================================================================
+
+--- 24a_PKG_OPERACIONES_v2.sql ---
+Package PKG_OPERACIONES compilado
+Package Body PKG_OPERACIONES compilado
+Sin errores.
+Sin errores.
+Trigger TRG_VENTA_AUDITORIA compilado
+Trigger TRG_DESPACHO_AUDITORIA compilado
+Sin errores.
+Sin errores.
+
+OBJECT_NAME             OBJECT_TYPE    STATUS
+PKG_OPERACIONES         PACKAGE        VALID
+PKG_OPERACIONES         PACKAGE BODY   VALID
+TRG_DESPACHO_AUDITORIA  TRIGGER        VALID
+TRG_VENTA_AUDITORIA     TRIGGER        VALID
+
+--- 24b_PKG_API_v2.sql ---
+Package PKG_API compilado
+Package Body PKG_API compilado
+Sin errores.
+Sin errores.
+
+OBJECT_NAME  OBJECT_TYPE   STATUS
+PKG_API      PACKAGE       VALID
+PKG_API      PACKAGE BODY  VALID
+
+--- 25_Pruebas_Mejoras.sql ---
+=== Pruebas de las mejoras 24a / 24b ===
+OK    P-00 existe un dispensador activo de la estacion 1 con combustible 1
+OK    S-01 admin de estacion crea surtidor en la suya
+OK    S-02 EDITAR cambia la capacidad maxima
+OK    S-03 la capacidad quedo en 2500
+OK    S-04 capacidad 0 -> ERROR
+OK    S-05 EDITAR sin capacidad -> ERROR (dato obligatorio)
+OK    S-06 EDITAR de un surtidor que no existe -> ERROR
+OK    S-07 admin de estacion NO edita surtidor de otra estacion
+OK    S-08 admin de estacion NO elimina surtidor de otra estacion
+OK    S-09 cajero NO edita surtidores
+OK    S-10 la edicion quedo auditada
+OK    S-11 ELIMINAR con dispensadores/historial -> ERROR que sugiere Inactivar
+OK    S-12 el surtidor con historial sigue existiendo
+OK    S-13 ELIMINAR de un surtidor sin dependencias funciona
+OK    S-14 el surtidor ya no existe
+OK    D-01 crea dispensador M1
+OK    D-02 crea dispensador M2
+OK    D-03 EDITAR cambia el combustible (sin ventas)
+OK    D-04 el combustible quedo en 3
+OK    D-05 EDITAR cambia la manguera
+OK    D-06 manguera repetida en el mismo surtidor -> ERROR
+OK    D-07 combustible inexistente -> ERROR
+OK    D-08 EDITAR sin datos -> ERROR
+OK    D-09 cajero NO edita dispensadores
+OK    D-10 dispensador con ventas: NO se cambia el combustible
+OK    D-11 dispensador con ventas: NO se elimina (sugiere Inactivar)
+OK    D-12 ELIMINAR dispensador sin ventas funciona
+OK    D-13 el dispensador ya no existe
+OK    A-01 supervisor cambia 3 alertas a REVISADA
+OK    A-02 las 3 quedaron REVISADA
+OK    A-03 lista con una alerta inexistente -> ERROR
+OK    A-04 todo o nada: las 2 validas siguen REVISADA
+OK    A-05 estado invalido -> ERROR
+OK    A-06 lista no numerica -> ERROR
+OK    A-07 lista vacia -> ERROR
+OK    A-08 cajero NO cambia alertas
+OK    A-09 admin de estacion NO cambia alertas
+OK    A-10 el cambio individual sigue funcionando
+OK    A-11 los cambios de estado quedaron auditados
+OK    B-01 poner el mismo valor -> ERROR "ya esta"
+OK    B-02 admin cambia la subvencion al valor contrario
+OK    B-03 el valor realmente cambio
+OK    B-04 el cambio quedo en la auditoria de reglas
+OK    B-05 valor invalido -> ERROR
+OK    B-06 regla inexistente -> ERROR
+OK    B-07 supervisor NO cambia la subvencion
+OK    B-08 cajero NO cambia la subvencion
+OK    L-01 listar VENTAS tiene columnas TIPO_VEHICULO y TIPO_SERVICIO
+OK    L-02 ventas de bidon (623 revisadas) con TIPO_VEHICULO/TIPO_SERVICIO vacios
+OK    L-03 hay ventas de bidon en la base (referencia: 2105)
+OK    L-04 listar RUAT trae la columna GRUPO
+OK    T-01 cotizar 60 en tanque de 50 -> RECHAZADA
+OK    T-02 el mensaje nombra CARGA_EXCEDE_TANQUE
+OK    T-03 registrar 60 en tanque de 50 -> RECHAZADA
+OK    T-04 no se genero id de venta
+OK    T-05 NO se guardo ninguna venta
+OK    T-06 quedo alerta CARGA_EXCEDE_TANQUE anclada a la placa (y no a una venta)
+OK    T-07 una carga que SI cabe (30 en 50) se vende normal
+OK    T-08 carga exacta igual al tanque (50) NO se rechaza por tanque
+=== RESUMEN: 59 OK, 0 FALLAS ===
+
+Procedimiento PL/SQL terminado correctamente.
