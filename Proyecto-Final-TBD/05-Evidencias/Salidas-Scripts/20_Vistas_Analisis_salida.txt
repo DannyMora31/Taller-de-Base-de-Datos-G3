@@ -1,0 +1,95 @@
+EVIDENCIA - Script 20_Vistas_Analisis.sql (bloques 0 a 5)
+Conexion: Proyecto_Combustibles (usuario COMB, PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Nota: salida transcrita de SQL Developer (el espaciado de columnas puede variar). Las 4 mediciones comparables y las
+4 estaciones con diferencia de esta ejecucion corresponden a las mediciones de prueba del
+script 03, que se retiraron despues en el script 20c (ver 20c_Mediciones_Fisicas_salida.txt).
+----------------------------------------------------------------------
+
+PRIVILEGE
+----------------------------------------
+CREATE MATERIALIZED VIEW
+CREATE PROCEDURE
+CREATE SEQUENCE
+CREATE SESSION
+CREATE SYNONYM
+CREATE TABLE
+CREATE TRIGGER
+CREATE TYPE
+CREATE VIEW
+
+9 filas seleccionadas.
+
+
+MEDICIONES_EXISTENCIA_SURTIDOR
+------------------------------
+                           112
+
+
+PARES_SURTIDOR_COMBUSTIBLE
+--------------------------
+                       108
+
+
+View V_CONSUMO_VS_CUPO creado.
+
+
+FILAS_PERSONA_BLOQUE CON_EXCESO_SOBRE_CUPO MAX_PCT_DEL_CUPO
+-------------------- --------------------- ----------------
+               22494                 12225           2129.7
+
+
+View V_CONSUMO_PROPIETARIO creado.
+
+
+  PERSONAS CON_COMPRAS LITROS_TOTAL
+---------- ----------- ------------
+      1143        1100   2210214.25
+
+
+View V_BALANCE_ESTACION creado.
+
+
+     FILAS MIN_EXISTENCIA MAX_DESCUADRE_ABS
+---------- -------------- -----------------
+       107       20803.56          16032.33
+
+
+View V_DIFERENCIA_MEDICIONES creado.
+
+
+View V_ESTACIONES_DIFERENCIAS creado.
+
+
+MEDICIONES_COMPARABLES
+----------------------
+                     4
+
+
+ESTACIONES_CON_DIFERENCIA
+-------------------------
+                        4
+
+
+Grant correcto.
+
+
+Grant correcto.
+
+
+Grant correcto.
+
+
+Grant correcto.
+
+
+Grant correcto.
+
+
+VIEW_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+V_BALANCE_ESTACION
+V_CONSUMO_PROPIETARIO
+V_CONSUMO_VS_CUPO
+V_DIFERENCIA_MEDICIONES
+V_ESTACIONES_DIFERENCIAS

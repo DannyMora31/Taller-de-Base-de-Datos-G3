@@ -1,0 +1,52 @@
+EVIDENCIA - Script 21_PKG_ANALISIS.sql (bloques 1 a 4 y recompilacion del cuerpo)
+Conexion: Proyecto_Combustibles (usuario COMB, PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Nota: el cuerpo del paquete se recompilo una segunda vez para corregir la restriccion de
+seguridad (USER -> SYS_CONTEXT('USERENV','CURRENT_USER')). Se muestran ambas salidas.
+----------------------------------------------------------------------
+
+=== PRIMERA EJECUCION (especificacion, cuerpo, permisos y simulacion) ===
+
+Package PKG_ANALISIS compilado
+
+Sin errores.
+
+Package Body PKG_ANALISIS compilado
+
+Sin errores.
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------
+PKG_ANALISIS                                                                                                                     PACKAGE                 VALID
+PKG_ANALISIS                                                                                                                     PACKAGE BODY            VALID
+
+
+Grant correcto.
+
+Factor 3 (simulacion):
+  ejemplo 1: CI 2000986 - Bloque 2026-12-01 a 2026-12-07 (LIQUIDO): consumo 319.46 L = 2129.7 % del cupo de 15.00 L
+  ejemplo 2: CI 2000585 - Bloque 2026-09-01 a 2026-09-07 (LIQUIDO): consumo 298.01 L = 1986.7 % del cupo de 15.00 L
+  ejemplo 3: CI 2000248 - Bloque 2026-12-01 a 2026-12-07 (LIQUIDO): consumo 268.40 L = 1789.3 % del cupo de 15.00 L
+  ejemplo 4: CI 2000599 - Bloque 2026-09-15 a 2026-09-21 (LIQUIDO): consumo 268.09 L = 1787.3 % del cupo de 15.00 L
+  ejemplo 5: CI 2000456 - Bloque 2026-12-08 a 2026-12-14 (LIQUIDO): consumo 265.34 L = 1768.9 % del cupo de 15.00 L
+  alertas que se generarian: 2301
+  ejemplo 1: CI 2000986 - Bloque 2026-12-01 a 2026-12-07 (LIQUIDO): consumo 319.46 L = 2129.7 % del cupo de 15.00 L
+  ejemplo 2: CI 2000585 - Bloque 2026-09-01 a 2026-09-07 (LIQUIDO): consumo 298.01 L = 1986.7 % del cupo de 15.00 L
+  ejemplo 3: CI 2000248 - Bloque 2026-12-01 a 2026-12-07 (LIQUIDO): consumo 268.40 L = 1789.3 % del cupo de 15.00 L
+  ejemplo 4: CI 2000599 - Bloque 2026-09-15 a 2026-09-21 (LIQUIDO): consumo 268.09 L = 1787.3 % del cupo de 15.00 L
+  ejemplo 5: CI 2000456 - Bloque 2026-12-08 a 2026-12-14 (LIQUIDO): consumo 265.34 L = 1768.9 % del cupo de 15.00 L
+Factor 5: alertas que se generarian: 473
+
+Procedimiento PL/SQL terminado correctamente.
+
+
+=== SEGUNDA EJECUCION (recompilacion del cuerpo con la correccion de seguridad) ===
+
+Package Body PKG_ANALISIS compilado
+
+Sin errores.
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------
+PKG_ANALISIS                                                                                                                     PACKAGE                 VALID
+PKG_ANALISIS                                                                                                                     PACKAGE BODY            VALID

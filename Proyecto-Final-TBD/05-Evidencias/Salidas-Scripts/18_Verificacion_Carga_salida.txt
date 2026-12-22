@@ -1,0 +1,95 @@
+==============================================================================
+EVIDENCIA: Script 18_Verificacion_Carga.sql
+Base: Oracle 26ai Free, PDB FREEPDB1, esquema COMB. Salida de SQL Developer
+ejecutada por el equipo el 2026-12-16/17 y copiada sin cambios debajo de esta cabecera.
+==============================================================================
+
+=== 1. VOLUMENES vs MINIMOS DEL ENUNCIADO ===
+
+CONCEPTO                                     REAL     MINIMO
+-------------------------------------- ---------- ----------
+Personas (usuarios finales)                  1100       1000
+Vehiculos                                    1656       1500
+Estaciones                                     22         20
+Operaciones de abastecimiento (ventas)      66531      50000
+Dias de historial                             195        180
+
+=== 2. RANGO DE FECHAS ===
+
+PRIMERA_VENTA               ULTIMA_VENTA               
+--------------------------- ---------------------------
+02/06/26 06:02:40.000000000 14/12/26 21:58:04.000000000
+
+=== 3. VENTAS POR MES Y TIPO DE PRECIO ===
+
+MES     TIPO_PRECIO               FILAS     LITROS
+------- -------------------- ---------- ----------
+2026-06 INTERNACIONAL              5162     190540
+2026-06 SUBVENCIONADO              4784     149630
+2026-07 INTERNACIONAL              5468     190825
+2026-07 SUBVENCIONADO              4971     152900
+2026-08 INTERNACIONAL              5460     186796
+2026-08 SUBVENCIONADO              4915     149607
+2026-09 INTERNACIONAL              5359     192065
+2026-09 SUBVENCIONADO              5000     154257
+2026-10 INTERNACIONAL              5701     204864
+2026-10 SUBVENCIONADO              5098     157010
+2026-11 INTERNACIONAL              5221     181664
+2026-11 SUBVENCIONADO              4692     142092
+2026-12 INTERNACIONAL              2484      87828
+2026-12 SUBVENCIONADO              2216      70137
+
+14 filas seleccionadas. 
+
+=== 4. VENTAS POR COMBUSTIBLE ===
+
+TIPO                                                                                 VENTAS     LITROS
+-------------------------------------------------------------------------------- ---------- ----------
+GASOLINA NORMAL                                                                       37751     707401
+DIESEL                                                                                14439    1068232
+GASOLINA ESPECIAL                                                                      6312     177842
+GNV                                                                                    5441     170317
+GASOLINA PREMIUM                                                                       2588      86423
+
+=== 5. ALERTAS POR TIPO (escenarios anomalos) ===
+
+TIPO_ALERTA                                                                         ALERTAS
+-------------------------------------------------------------------------------- ----------
+CARGA_EXCEDE_TANQUE                                                                    2183
+COMPRADOR_NO_PROPIETARIO                                                               2167
+SIN_HUELLA                                                                             1749
+PROPIETARIO_NO_COINCIDE                                                                1707
+COMPRAS_SIMULTANEAS                                                                    1185
+BIDON_TOPE_EXCEDIDO                                                                     386
+BIDON_NO_PERMITIDO                                                                       79
+
+7 filas seleccionadas. 
+
+=== 6. DESPACHOS ===
+
+ESTADO                    FILAS     LITROS
+-------------------- ---------- ----------
+REGISTRADO                 1401    5902400
+
+
+ACCION                                                  FILAS
+-------------------------------------------------- ----------
+INSERT                                                  67932
+RECHAZO_CAPACIDAD_SURTIDOR                                 28
+
+=== 7. INTEGRIDAD (todos deben dar 0) ===
+
+CONTROL                    PROBLEMAS
+------------------------- ----------
+ventas sin usuario                 0
+ventas con cantidad <= 0           0
+ventas con monto negativo          0
+despachos sin usuario              0
+vehiculos sin RUAT                 0
+
+=== 8. EXISTENCIA ESTIMADA AL FINAL POR SURTIDOR LIQUIDO (no debe ser negativa ni superar 40.000) ===
+
+    MINIMO   PROMEDIO     MAXIMO  NEGATIVOS
+---------- ---------- ---------- ----------
+  20803.56      23359   24906.83          0
+

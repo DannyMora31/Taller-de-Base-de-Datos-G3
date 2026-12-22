@@ -1,0 +1,43 @@
+EVIDENCIA - Script 23_Pruebas_3_9.sql, PARTE B (pruebas de acceso)
+Conexion: USR_ANALISTA (PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Resultados esperados:
+  B1 lectura de vistas y vista materializada: filas        -> 22494, 3 y 16501
+  B2 lectura de la tabla base COMB.VENTA: ORA-00942        -> error esperado
+  B3 simulacion (p_aplicar = 0): n = 0 porque las 473 alertas ya existian (idempotencia)
+  B4 generacion de alertas (p_aplicar = 1): ORA-20303      -> error esperado
+----------------------------------------------------------------------
+
+COUNT(*)
+----------
+     22494
+
+
+  COUNT(*)
+----------
+         3
+
+
+  COUNT(*)
+----------
+     16501
+
+
+Error que empieza en la línea: 127 del comando -
+SELECT COUNT(*) FROM comb.venta
+Error en la línea de comandos : 127 Columna : 27
+Informe de error -
+Error SQL: ORA-00942: La tabla o vista  "COMB"."VENTA" no existe
+
+Procedimiento PL/SQL terminado correctamente.
+
+         N
+----------
+         0
+
+BEGIN comb.pkg_analisis.pr_alertas_exceso_consumo(DATE '2026-06-02', DATE '2026-12-14', 5, 1, :n); END;
+*
+ERROR en la línea 1:
+ORA-20303: Solo el propietario del esquema puede generar alertas (p_aplicar = 1).
+ORA-06512: en "COMB.PKG_ANALISIS", línea 71
+ORA-06512: en línea 1

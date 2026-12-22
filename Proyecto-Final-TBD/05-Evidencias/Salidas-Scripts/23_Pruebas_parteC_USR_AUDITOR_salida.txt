@@ -1,0 +1,24 @@
+EVIDENCIA - Script 23_Pruebas_3_9.sql, PARTE C (pruebas de acceso)
+Conexion: USR_AUDITOR (PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Resultados esperados:
+  C1 lectura de V_BALANCE_ESTACION y MV_ALERTAS_MENSUALES: filas -> 107 y 56
+     (56 = 49 filas previas + 7 filas mensuales de EXCESO_CONSUMO, junio a diciembre)
+  C2 generacion de alertas (p_aplicar = 1): ORA-20303 -> error esperado
+----------------------------------------------------------------------
+
+COUNT(*)
+----------
+       107
+
+
+  COUNT(*)
+----------
+        56
+
+BEGIN comb.pkg_analisis.pr_alertas_exceso_consumo(DATE '2026-06-02', DATE '2026-12-14', 5, 1, :n); END;
+*
+ERROR en la línea 1:
+ORA-20303: Solo el propietario del esquema puede generar alertas (p_aplicar = 1).
+ORA-06512: en "COMB.PKG_ANALISIS", línea 71
+ORA-06512: en línea 1

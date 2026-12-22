@@ -1,0 +1,104 @@
+EVIDENCIA - Script 22_Vistas_Materializadas.sql (bloques 1 a 3)
+Conexion: Proyecto_Combustibles (usuario COMB, PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Nota: los bloques 1 y 2 se ejecutaron dos veces (la segunda al correr el archivo completo);
+por eso aparece el error ORA-12006 (la vista materializada ya existe), sin efecto sobre los
+datos. Los totales de las vistas materializadas coinciden con los de las tablas de origen.
+----------------------------------------------------------------------
+
+Materialized view MV_CONSUMO_DIARIO_ESTACION creado.
+
+
+     FILAS  LITROS_MV
+---------- ----------
+     16501 2210214.25
+
+
+LITROS_TABLA_VENTA
+------------------
+        2210214.25
+
+
+Materialized view MV_ALERTAS_MENSUALES creado.
+
+
+     FILAS ALERTAS_MV
+---------- ----------
+        49       9456
+
+
+ALERTAS_TABLA
+-------------
+         9456
+
+
+Error que empieza en la línea: 17 del comando :
+CREATE MATERIALIZED VIEW mv_consumo_diario_estacion
+    BUILD IMMEDIATE
+    REFRESH COMPLETE ON DEMAND
+AS
+SELECT s.id_estacion,
+       es.nombre                       AS estacion,
+       d.id_combustible,
+       c.tipo                          AS combustible,
+       TRUNC(v.fecha_hora)             AS dia,
+       COUNT(*)                        AS nro_ventas,
+       ROUND(SUM(v.cantidad), 2)       AS litros,
+       ROUND(SUM(v.monto_total), 2)    AS monto
+  FROM venta v
+  JOIN dispensador d        ON d.id_dispensador = v.id_dispensador
+  JOIN surtidor s           ON s.id_surtidor    = d.id_surtidor
+  JOIN estacion_servicio es ON es.id_estacion   = s.id_estacion
+  JOIN combustible c        ON c.id_combustible = d.id_combustible
+ GROUP BY s.id_estacion, es.nombre, d.id_combustible, c.tipo, TRUNC(v.fecha_hora)
+Informe de error -
+ORA-12006: la vista materializada o el mapa de zona "COMB"."MV_CONSUMO_DIARIO_ESTACION" ya existe
+
+     FILAS  LITROS_MV
+---------- ----------
+     16501 2210214.25
+
+
+LITROS_TABLA_VENTA
+------------------
+        2210214.25
+
+
+Error que empieza en la línea: 43 del comando :
+CREATE MATERIALIZED VIEW mv_alertas_mensuales
+    BUILD IMMEDIATE
+    REFRESH COMPLETE ON DEMAND
+AS
+SELECT TRUNC(a.fecha_hora, 'MM') AS mes,
+       a.tipo_alerta,
+       a.estado,
+       COUNT(*)                  AS nro_alertas
+  FROM alerta a
+ GROUP BY TRUNC(a.fecha_hora, 'MM'), a.tipo_alerta, a.estado
+Informe de error -
+ORA-12006: la vista materializada o el mapa de zona "COMB"."MV_ALERTAS_MENSUALES" ya existe
+
+     FILAS ALERTAS_MV
+---------- ----------
+        49       9456
+
+
+ALERTAS_TABLA
+-------------
+         9456
+
+
+Procedure PR_REFRESCAR_VISTAS_MAT compilado
+
+Sin errores.
+
+Grant correcto.
+
+
+Grant correcto.
+
+
+MVIEW_NAME                                                                                                                       REFRESH_ REFRESH_M LAST_REF STALENESS
+-------------------------------------------------------------------------------------------------------------------------------- -------- --------- -------- -------------------
+MV_ALERTAS_MENSUALES                                                                                                             COMPLETE DEMAND    17/12/26 FRESH
+MV_CONSUMO_DIARIO_ESTACION                                                                                                       COMPLETE DEMAND    17/12/26 FRESH

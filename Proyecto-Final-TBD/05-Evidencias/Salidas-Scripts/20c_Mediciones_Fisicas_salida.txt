@@ -1,0 +1,58 @@
+EVIDENCIA - Script 20c_Mediciones_Fisicas.sql (bloques 1 a 3)
+Conexion: Proyecto_Combustibles (usuario COMB, PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Nota: salida transcrita de SQL Developer (el espaciado de columnas puede variar). Las mediciones fisicas del 2026-12-14 22:00
+son SIMULADAS (3 estaciones con perdida de 1,5 % a 4 % y 5 mediciones de control).
+----------------------------------------------------------------------
+
+ID_EXISTENCIA ID_SURTIDOR ID_COMBUSTIBLE CANTIDAD_DISPONIBLE FECHA
+------------- ----------- -------------- ------------------- ----------------
+            1           1              1               25000 2026-12-01 06:00
+            2           1              4               10000 2026-12-01 06:00
+            3           4              1               10000 2026-12-01 06:00
+            4           4              4                8000 2026-12-01 06:00
+
+
+4 filas eliminado
+
+Confirmación terminada.
+
+MEDICIONES_RESTANTES      PARES
+-------------------- ----------
+                 108        108
+
+Estacion 3 surtidor 6 comb 1: esperado 23849.36  real 23253.13  (PERDIDA 2,5 %)
+Estacion 5 surtidor 10 comb 4: esperado 22843.93  real 21930.17  (PERDIDA 4 %)
+Estacion 8 surtidor 16 comb 1: esperado 23703.57  real 23348.02  (PERDIDA 1,5 %)
+Estacion 4 surtidor 8 comb 4: esperado 22373.6  real 22395.97  (control)
+Estacion 6 surtidor 12 comb 1: esperado 23229.46  real 23206.23  (control)
+Estacion 7 surtidor 14 comb 4: esperado 22834.97  real 22853.24  (control)
+Estacion 9 surtidor 18 comb 1: esperado 23143.88  real 23143.88  (control)
+Estacion 10 surtidor 20 comb 4: esperado 21844.7  real 21855.62  (control)
+
+Procedimiento PL/SQL terminado correctamente.
+
+ID_ESTACION ID_SURTIDOR ID_COMBUSTIBLE EXISTENCIA_ESPERADA EXISTENCIA_REAL DIFERENCIA
+----------- ----------- -------------- ------------------- --------------- ----------
+          5          10              4            22843.93        21930.17    -913.76
+          3           6              1            23849.36        23253.13    -596.23
+          8          16              1            23703.57        23348.02    -355.55
+          6          12              1            23229.46        23206.23     -23.23
+          9          18              1            23143.88        23143.88          0
+         10          20              4            21844.7         21855.62      10.92
+          7          14              4            22834.97        22853.24      18.27
+          4           8              4            22373.6         22395.97      22.37
+
+8 filas seleccionadas.
+
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      NRO_MEDICIONES VOLUMEN_ESPERADO VOLUMEN_REAL DIFERENCIA_NETA PCT_DIFERENCIA
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- -------------- ---------------- ------------ --------------- --------------
+          5 ESTACION 05 LA PAZ                                                                                                                                     DIESEL                                                                                        1         22843.93     21930.17         -913.76             -4
+          3 ESTACION 03 COCHABAMBA                                                                                                                                 GASOLINA NORMAL                                                                               1         23849.36     23253.13         -596.23           -2.5
+          8 ESTACION 08 SANTA CRUZ                                                                                                                                 GASOLINA NORMAL                                                                               1         23703.57     23348.02         -355.55           -1.5
+
+
+     FILAS MIN_EXISTENCIA
+---------- --------------
+       107       20803.56

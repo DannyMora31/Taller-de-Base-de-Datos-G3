@@ -1,0 +1,53 @@
+EVIDENCIA - Script 20b_Diagnostico.sql (solo lectura)
+Conexion: Proyecto_Combustibles (usuario COMB, PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Nota: salida transcrita de SQL Developer (el espaciado de columnas puede variar). Este diagnostico permitio determinar que
+las 4 mediciones del 2026-12-01 provenian del script 03 (datos minimos) y que ningun consumo
+subvencionado supera el cupo (EXCEDEN_SUBVENCIONADO = 0).
+----------------------------------------------------------------------
+
+=== A. Las mediciones comparables (segunda medicion de un surtidor) ===
+
+ID_ESTACION ID_SURTIDOR ID_COMBUSTIBLE DESDE            HASTA            EXISTENCIA_ANTERIOR DESPACHADO    VENDIDO EXISTENCIA_ESPERADA EXISTENCIA_REAL DIFERENCIA
+----------- ----------- -------------- ---------------- ---------------- ------------------- ---------- ---------- ------------------- --------------- ----------
+          1           1              1 2026-06-01 23:00 2026-12-01 06:00               20000      32100   28905.26            23194.74           25000    1805.26
+          1           1              4 2026-06-01 23:00 2026-12-01 06:00               20000      52600   47680.49            24919.51           10000  -14919.51
+          2           4              1 2026-06-01 23:00 2026-12-01 06:00               20000      31700   28555.57            23144.43           10000  -13144.43
+          2           4              4 2026-06-01 23:00 2026-12-01 06:00               20000      54600   50567.67            24032.33            8000  -16032.33
+
+=== B. Filas del balance que no cuadran ===
+
+ID_ESTACION COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+          2 DIESEL                                                                                        20000      73200   54322.19            22845.48   16032.33
+          1 DIESEL                                                                                        20000      69800   52137.32            22743.17   14919.51
+          2 GASOLINA NORMAL                                                                               20000      47500   30421.73            23933.84   13144.43
+          1 GASOLINA NORMAL                                                                               40000      66800   62777.12            45828.14   -1805.26
+
+=== C. Cupo: bloques por grupo y exceso ===
+
+GRUPO                   BLOQUES EXCEDEN_TOTAL EXCEDEN_SUBVENCIONADO   CUPO_MIN   CUPO_MAX CONSUMO_PROM
+-------------------- ---------- ------------- --------------------- ---------- ---------- ------------
+LIQUIDO                   22494         12225                     0         15        200         90.4
+
+=== D. Distribucion del consumo total como % del cupo ===
+
+TRAMO             BLOQUES
+-------------- ----------
+1) hasta 100%       10270
+2) 100-150%          4134
+3) 150-200%          2726
+4) 200-300%          3064
+5) 300-500%          1827
+6) mas de 500%        473
+
+6 filas seleccionadas.
+
+=== E. Cupos vigentes (para entender las escalas) ===
+
+GRUPO                TIPO_VEHICULO                                                                                        PERIODO_DIAS CANTIDAD_MAXIMA
+-------------------- ---------------------------------------------------------------------------------------------------- ------------ ---------------
+LIQUIDO              AUTOMOVIL                                                                                                       7              40
+LIQUIDO              AUTOMOVIL                                                                                                       7             100
+LIQUIDO              CAMION                                                                                                          7             200
+LIQUIDO              MOTOCICLETA                                                                                                     7              15

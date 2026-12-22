@@ -1,0 +1,270 @@
+EVIDENCIA - Script 23_Pruebas_3_9.sql, PARTE A (conexion COMB: generacion de alertas, refresco, funciones y reportes)
+Conexion: Proyecto_Combustibles (usuario COMB, PDB FREEPDB1)
+Fecha de ejecucion: 2026-12-17
+Nota: salida copiada del archivo de texto que el equipo adjunto. La hora de refresco (16:31) esta en UTC (servidor AWS).
+Las 473 alertas EXCESO_CONSUMO se generaron con factor 5. La segunda ejecucion genero 0 (idempotente).
+----------------------------------------------------------------------
+
+ALERTAS_TOTAL EXCESO_CONSUMO
+------------- --------------
+         9456              0
+
+Alertas generadas: 473
+
+Procedimiento PL/SQL terminado correctamente.
+Segunda ejecucion, alertas generadas: 0
+
+Procedimiento PL/SQL terminado correctamente.
+
+ALERTAS_TOTAL EXCESO_CONSUMO
+------------- --------------
+         9929            473
+
+Procedimiento PL/SQL terminado correctamente.
+
+ALERTAS_EN_MV ALERTAS_EN_TABLA LITROS_EN_MV LITROS_EN_TABLA
+------------- ---------------- ------------ ---------------
+         9929             9929   2210214.25      2210214.25
+
+
+MVIEW_NAME                                                                                                                       ULTIMO_REFRESCO     STALENESS          
+-------------------------------------------------------------------------------------------------------------------------------- ------------------- -------------------
+MV_ALERTAS_MENSUALES                                                                                                             2026-12-17 16:31:50 FRESH              
+MV_CONSUMO_DIARIO_ESTACION                                                                                                       2026-12-17 16:31:50 FRESH              
+
+
+CONSUMO_TOTAL SOLO_SUBVENCIONADO
+------------- ------------------
+       319.46                 15
+
+
+CONSUMO_REAL_TOTAL CONSUMO_SUBVENCIONADO
+------------------ ---------------------
+            319.46                    15
+
+
+      EST5       EST3       EST1
+---------- ---------- ----------
+   -913.76    -596.23          0
+
+Error esperado -> ORA-20300: Parametros invalidos: CI y rango de fechas (desde <= hasta) son obligatorios.
+
+Procedimiento PL/SQL terminado correctamente.
+Error esperado -> ORA-20301: Rango de fechas invalido (desde <= hasta).
+
+Procedimiento PL/SQL terminado correctamente.
+Error esperado -> ORA-20302: El factor debe ser mayor o igual a 1.
+
+Procedimiento PL/SQL terminado correctamente.
+Procedimiento PL/SQL terminado correctamente.
+
+
+TIPO_ALERTA                                                                      ESTADO               NRO_ALERTAS
+-------------------------------------------------------------------------------- -------------------- -----------
+CARGA_EXCEDE_TANQUE                                                              PENDIENTE                   2183
+COMPRADOR_NO_PROPIETARIO                                                         PENDIENTE                   2167
+SIN_HUELLA                                                                       PENDIENTE                   1749
+PROPIETARIO_NO_COINCIDE                                                          PENDIENTE                   1707
+COMPRAS_SIMULTANEAS                                                              PENDIENTE                   1185
+EXCESO_CONSUMO                                                                   PENDIENTE                    473
+BIDON_TOPE_EXCEDIDO                                                              PENDIENTE                    386
+BIDON_NO_PERMITIDO                                                               PENDIENTE                     79
+
+
+Procedimiento PL/SQL terminado correctamente.
+
+
+BLOQUE_D BLOQUE_H GRUPO                CUPO_ESPERADO CONSUMO_SUBVENCIONADO CONSUMO_INTERNACIONAL CONSUMO_REAL_TOTAL DIFERENCIA PCT_DEL_CUPO
+-------- -------- -------------------- ------------- --------------------- --------------------- ------------------ ---------- ------------
+27/10/26 02/11/26 LIQUIDO                         15                     0                   5.8                5.8       -9.2         38.7
+17/11/26 23/11/26 LIQUIDO                         15                  6.63                 54.76              61.39      46.39        409.3
+24/11/26 30/11/26 LIQUIDO                         15                  4.12                     0               4.12     -10.88         27.5
+01/12/26 07/12/26 LIQUIDO                         15                    15                304.46             319.46     304.46       2129.7
+08/12/26 14/12/26 LIQUIDO                         15                    15                  2.67              17.67       2.67        117.8
+
+
+Procedimiento PL/SQL terminado correctamente.
+
+
+DIA      COMBUSTIBLE                                                                      NRO_VENTAS     LITROS      MONTO
+-------- -------------------------------------------------------------------------------- ---------- ---------- ----------
+08/12/26 DIESEL                                                                                    3     252.16    1039.77
+08/12/26 GASOLINA ESPECIAL                                                                         1       8.53      84.86
+08/12/26 GASOLINA NORMAL                                                                           8     144.19     714.28
+08/12/26 GNV                                                                                       1      17.21      43.65
+09/12/26 DIESEL                                                                                    3     192.56     716.32
+09/12/26 GASOLINA ESPECIAL                                                                         2     100.01     996.61
+09/12/26 GASOLINA NORMAL                                                                          11        241     952.88
+09/12/26 GNV                                                                                       1      19.15      48.33
+10/12/26 DIESEL                                                                                    3      64.62     386.12
+10/12/26 GASOLINA ESPECIAL                                                                         2      47.65     472.38
+10/12/26 GASOLINA NORMAL                                                                          12     214.15    1102.64
+
+DIA      COMBUSTIBLE                                                                      NRO_VENTAS     LITROS      MONTO
+-------- -------------------------------------------------------------------------------- ---------- ---------- ----------
+11/12/26 DIESEL                                                                                    3     231.44    1895.74
+11/12/26 GASOLINA NORMAL                                                                           5     112.56     663.18
+11/12/26 GASOLINA PREMIUM                                                                          2       65.4     753.39
+11/12/26 GNV                                                                                       1      28.26      72.11
+12/12/26 DIESEL                                                                                    7     763.62    4388.67
+12/12/26 GASOLINA ESPECIAL                                                                         1      26.28     260.42
+12/12/26 GASOLINA NORMAL                                                                           8     241.48    1810.52
+12/12/26 GNV                                                                                       2      41.85     107.27
+13/12/26 DIESEL                                                                                    7     307.74    2288.36
+13/12/26 GASOLINA ESPECIAL                                                                         1      25.14     251.25
+13/12/26 GASOLINA NORMAL                                                                           6      112.8      573.5
+
+DIA      COMBUSTIBLE                                                                      NRO_VENTAS     LITROS      MONTO
+-------- -------------------------------------------------------------------------------- ---------- ---------- ----------
+13/12/26 GNV                                                                                       5     121.04     312.83
+14/12/26 DIESEL                                                                                    6     317.44    2577.46
+14/12/26 GASOLINA ESPECIAL                                                                         1      21.16     213.55
+14/12/26 GASOLINA NORMAL                                                                           8     148.99    1121.57
+14/12/26 GNV                                                                                       1      18.02      46.93
+
+27 rows selected.
+
+
+Procedimiento PL/SQL terminado correctamente.
+
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+          1 ESTACION CENTRAL                                                                                                                                       DIESEL                                                                                        20000      69800   52137.32            37662.68          0
+          1 ESTACION CENTRAL                                                                                                                                       GASOLINA ESPECIAL                                                                             20000      11300    8142.75            23157.25          0
+          1 ESTACION CENTRAL                                                                                                                                       GASOLINA NORMAL                                                                               40000      66800   62777.12            44022.88          0
+          1 ESTACION CENTRAL                                                                                                                                       GASOLINA PREMIUM                                                                              20000       7000    3512.89            23487.11          0
+          1 ESTACION CENTRAL                                                                                                                                       GNV                                                                                            5000     168000    8445.26           164554.74          0
+          2 ESTACION NORTE                                                                                                                                         DIESEL                                                                                        20000      73200   54322.19            38877.81          0
+          2 ESTACION NORTE                                                                                                                                         GASOLINA NORMAL                                                                               20000      47500   30421.73            37078.27          0
+          3 ESTACION 03 COCHABAMBA                                                                                                                                 DIESEL                                                                                        20000      47300   43548.55            23751.45          0
+          3 ESTACION 03 COCHABAMBA                                                                                                                                 GASOLINA ESPECIAL                                                                             20000      13400    8726.08            24673.92          0
+          3 ESTACION 03 COCHABAMBA                                                                                                                                 GASOLINA NORMAL                                                                               20000      33300   29450.64            23253.13     596.23
+          3 ESTACION 03 COCHABAMBA                                                                                                                                 GASOLINA PREMIUM                                                                              20000       7200    4256.61            22943.39          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+          3 ESTACION 03 COCHABAMBA                                                                                                                                 GNV                                                                                            5000     168000    8030.41           164969.59          0
+          4 ESTACION 04 COCHABAMBA                                                                                                                                 DIESEL                                                                                        20000      54200    51826.4            22395.97     -22.37
+          4 ESTACION 04 COCHABAMBA                                                                                                                                 GASOLINA ESPECIAL                                                                             20000      11500    8812.15            22687.85          0
+          4 ESTACION 04 COCHABAMBA                                                                                                                                 GASOLINA NORMAL                                                                               20000      33100   30236.85            22863.15          0
+          4 ESTACION 04 COCHABAMBA                                                                                                                                 GASOLINA PREMIUM                                                                              20000       9000    4420.83            24579.17          0
+          4 ESTACION 04 COCHABAMBA                                                                                                                                 GNV                                                                                            5000     168000    8643.87           164356.13          0
+          5 ESTACION 05 LA PAZ                                                                                                                                     DIESEL                                                                                        20000      45900   43056.07            21930.17     913.76
+          5 ESTACION 05 LA PAZ                                                                                                                                     GASOLINA ESPECIAL                                                                             20000      13500    8807.69            24692.31          0
+          5 ESTACION 05 LA PAZ                                                                                                                                     GASOLINA NORMAL                                                                               20000      33200   30368.42            22831.58          0
+          5 ESTACION 05 LA PAZ                                                                                                                                     GASOLINA PREMIUM                                                                              20000       9200    4293.17            24906.83          0
+          5 ESTACION 05 LA PAZ                                                                                                                                     GNV                                                                                            5000     168000    8450.55           164549.45          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+          6 ESTACION 06 EL ALTO                                                                                                                                    DIESEL                                                                                        20000      50000   47167.26            22832.74          0
+          6 ESTACION 06 EL ALTO                                                                                                                                    GASOLINA ESPECIAL                                                                             20000      13500     9213.4             24286.6          0
+          6 ESTACION 06 EL ALTO                                                                                                                                    GASOLINA NORMAL                                                                               20000      34600   31370.54            23206.23      23.23
+          6 ESTACION 06 EL ALTO                                                                                                                                    GASOLINA PREMIUM                                                                              20000       7000    3603.69            23396.31          0
+          6 ESTACION 06 EL ALTO                                                                                                                                    GNV                                                                                            5000     168000    7139.64           165860.36          0
+          7 ESTACION 07 SANTA CRUZ                                                                                                                                 DIESEL                                                                                        20000      53400   50565.03            22853.24     -18.27
+          7 ESTACION 07 SANTA CRUZ                                                                                                                                 GASOLINA ESPECIAL                                                                             20000      11300     7616.9             23683.1          0
+          7 ESTACION 07 SANTA CRUZ                                                                                                                                 GASOLINA NORMAL                                                                               20000      33300   30785.05            22514.95          0
+          7 ESTACION 07 SANTA CRUZ                                                                                                                                 GASOLINA PREMIUM                                                                              20000       9100    4503.33            24596.67          0
+          7 ESTACION 07 SANTA CRUZ                                                                                                                                 GNV                                                                                            5000     168000    8241.89           164758.11          0
+          8 ESTACION 08 SANTA CRUZ                                                                                                                                 DIESEL                                                                                        20000      48700      47139               21561          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+          8 ESTACION 08 SANTA CRUZ                                                                                                                                 GASOLINA ESPECIAL                                                                             20000      11700    7987.94            23712.06          0
+          8 ESTACION 08 SANTA CRUZ                                                                                                                                 GASOLINA NORMAL                                                                               20000      34500   30796.43            23348.02     355.55
+          8 ESTACION 08 SANTA CRUZ                                                                                                                                 GASOLINA PREMIUM                                                                              20000       7100    3954.49            23145.51          0
+          8 ESTACION 08 SANTA CRUZ                                                                                                                                 GNV                                                                                            5000     168000    8736.26           164263.74          0
+          9 ESTACION 09 SANTA CRUZ                                                                                                                                 DIESEL                                                                                        20000      49400   48596.44            20803.56          0
+          9 ESTACION 09 SANTA CRUZ                                                                                                                                 GASOLINA ESPECIAL                                                                             20000      11100    7583.07            23516.93          0
+          9 ESTACION 09 SANTA CRUZ                                                                                                                                 GASOLINA NORMAL                                                                               20000      34200   31056.12            23143.88          0
+          9 ESTACION 09 SANTA CRUZ                                                                                                                                 GASOLINA PREMIUM                                                                              20000       9100    4709.86            24390.14          0
+          9 ESTACION 09 SANTA CRUZ                                                                                                                                 GNV                                                                                            5000     168000    8228.79           164771.21          0
+         10 ESTACION 10 ORURO                                                                                                                                      DIESEL                                                                                        20000      43900    42055.3            21855.62     -10.92
+         10 ESTACION 10 ORURO                                                                                                                                      GASOLINA ESPECIAL                                                                             20000      13400    9519.42            23880.58          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+         10 ESTACION 10 ORURO                                                                                                                                      GASOLINA NORMAL                                                                               20000      36000   32062.67            23937.33          0
+         10 ESTACION 10 ORURO                                                                                                                                      GASOLINA PREMIUM                                                                              20000       9000    4098.01            24901.99          0
+         10 ESTACION 10 ORURO                                                                                                                                      GNV                                                                                            5000     168000    8016.42           164983.58          0
+         11 ESTACION 11 POTOSI                                                                                                                                     DIESEL                                                                                        20000      55700   52168.33            23531.67          0
+         11 ESTACION 11 POTOSI                                                                                                                                     GASOLINA ESPECIAL                                                                             20000      13500    9059.57            24440.43          0
+         11 ESTACION 11 POTOSI                                                                                                                                     GASOLINA NORMAL                                                                               20000      32600   29813.94            22786.06          0
+         11 ESTACION 11 POTOSI                                                                                                                                     GASOLINA PREMIUM                                                                              20000       7000    4043.78            22956.22          0
+         11 ESTACION 11 POTOSI                                                                                                                                     GNV                                                                                            5000     168000    9102.56           163897.44          0
+         12 ESTACION 12 SUCRE                                                                                                                                      DIESEL                                                                                        20000      55000   51311.81            23688.19          0
+         12 ESTACION 12 SUCRE                                                                                                                                      GASOLINA ESPECIAL                                                                             20000      11300       7760               23540          0
+         12 ESTACION 12 SUCRE                                                                                                                                      GASOLINA NORMAL                                                                               20000      36100    32177.1             23922.9          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+         12 ESTACION 12 SUCRE                                                                                                                                      GASOLINA PREMIUM                                                                              20000       9000    4708.26            24291.74          0
+         12 ESTACION 12 SUCRE                                                                                                                                      GNV                                                                                            5000     168000    7797.98           165202.02          0
+         13 ESTACION 13 TARIJA                                                                                                                                     DIESEL                                                                                        20000      50700   48623.27            22076.73          0
+         13 ESTACION 13 TARIJA                                                                                                                                     GASOLINA ESPECIAL                                                                             20000      13200    8352.32            24847.68          0
+         13 ESTACION 13 TARIJA                                                                                                                                     GASOLINA NORMAL                                                                               20000      32300   29183.25            23116.75          0
+         13 ESTACION 13 TARIJA                                                                                                                                     GASOLINA PREMIUM                                                                              20000       7100    3843.11            23256.89          0
+         13 ESTACION 13 TARIJA                                                                                                                                     GNV                                                                                            5000     168000    7583.54           165416.46          0
+         14 ESTACION 14 TRINIDAD                                                                                                                                   DIESEL                                                                                        20000      53200   50093.87            23106.13          0
+         14 ESTACION 14 TRINIDAD                                                                                                                                   GASOLINA ESPECIAL                                                                             20000      11200    7949.83            23250.17          0
+         14 ESTACION 14 TRINIDAD                                                                                                                                   GASOLINA NORMAL                                                                               20000      35400   31544.77            23855.23          0
+         14 ESTACION 14 TRINIDAD                                                                                                                                   GASOLINA PREMIUM                                                                              20000       7100    3599.06            23500.94          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+         14 ESTACION 14 TRINIDAD                                                                                                                                   GNV                                                                                            5000     168000    7264.51           165735.49          0
+         15 ESTACION 15 COBIJA                                                                                                                                     DIESEL                                                                                        20000      47100   46166.19            20933.81          0
+         15 ESTACION 15 COBIJA                                                                                                                                     GASOLINA ESPECIAL                                                                             20000      11500    8083.68            23416.32          0
+         15 ESTACION 15 COBIJA                                                                                                                                     GASOLINA NORMAL                                                                               20000      34600    32112.6             22487.4          0
+         15 ESTACION 15 COBIJA                                                                                                                                     GASOLINA PREMIUM                                                                              20000       9400    4547.25            24852.75          0
+         15 ESTACION 15 COBIJA                                                                                                                                     GNV                                                                                            5000     168000    7375.21           165624.79          0
+         16 ESTACION 16 QUILLACOLLO                                                                                                                                DIESEL                                                                                        20000      49400   46430.25            22969.75          0
+         16 ESTACION 16 QUILLACOLLO                                                                                                                                GASOLINA ESPECIAL                                                                             20000      11300    8298.17            23001.83          0
+         16 ESTACION 16 QUILLACOLLO                                                                                                                                GASOLINA NORMAL                                                                               20000      31400   29376.11            22023.89          0
+         16 ESTACION 16 QUILLACOLLO                                                                                                                                GASOLINA PREMIUM                                                                              20000       7000    3693.56            23306.44          0
+         16 ESTACION 16 QUILLACOLLO                                                                                                                                GNV                                                                                            5000     168000    8286.63           164713.37          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+         17 ESTACION 17 SACABA                                                                                                                                     DIESEL                                                                                        20000      50600   47082.05            23517.95          0
+         17 ESTACION 17 SACABA                                                                                                                                     GASOLINA ESPECIAL                                                                             20000      13400    9467.18            23932.82          0
+         17 ESTACION 17 SACABA                                                                                                                                     GASOLINA NORMAL                                                                               20000      34600   30711.14            23888.86          0
+         17 ESTACION 17 SACABA                                                                                                                                     GASOLINA PREMIUM                                                                              20000       7000    3758.61            23241.39          0
+         17 ESTACION 17 SACABA                                                                                                                                     GNV                                                                                            5000     168000    8396.67           164603.33          0
+         18 ESTACION 18 MONTERO                                                                                                                                    DIESEL                                                                                        20000      48400   44727.62            23672.38          0
+         18 ESTACION 18 MONTERO                                                                                                                                    GASOLINA ESPECIAL                                                                             20000      11300    8668.33            22631.67          0
+         18 ESTACION 18 MONTERO                                                                                                                                    GASOLINA NORMAL                                                                               20000      32600   30291.82            22308.18          0
+         18 ESTACION 18 MONTERO                                                                                                                                    GASOLINA PREMIUM                                                                              20000       7000    3697.62            23302.38          0
+         18 ESTACION 18 MONTERO                                                                                                                                    GNV                                                                                            5000     168000    7580.07           165419.93          0
+         19 ESTACION 19 YACUIBA                                                                                                                                    DIESEL                                                                                        20000      51300   49067.42            22232.58          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+         19 ESTACION 19 YACUIBA                                                                                                                                    GASOLINA ESPECIAL                                                                             20000      13800    9200.19            24599.81          0
+         19 ESTACION 19 YACUIBA                                                                                                                                    GASOLINA NORMAL                                                                               20000      34400   30492.48            23907.52          0
+         19 ESTACION 19 YACUIBA                                                                                                                                    GASOLINA PREMIUM                                                                              20000       7100    4163.07            22936.93          0
+         19 ESTACION 19 YACUIBA                                                                                                                                    GNV                                                                                            5000     168000    8479.02           164520.98          0
+         20 ESTACION 20 LLALLAGUA                                                                                                                                  DIESEL                                                                                        20000      51300   47072.84            24227.16          0
+         20 ESTACION 20 LLALLAGUA                                                                                                                                  GASOLINA ESPECIAL                                                                             20000      11200    8020.28            23179.72          0
+         20 ESTACION 20 LLALLAGUA                                                                                                                                  GASOLINA NORMAL                                                                               20000      33300   29765.96            23534.04          0
+         20 ESTACION 20 LLALLAGUA                                                                                                                                  GASOLINA PREMIUM                                                                              20000       9000    4632.51            24367.49          0
+         20 ESTACION 20 LLALLAGUA                                                                                                                                  GNV                                                                                            5000     168000    8084.91           164915.09          0
+         21 ESTACION 21 CAMIRI                                                                                                                                     DIESEL                                                                                        20000      55300   53263.78            22036.22          0
+         21 ESTACION 21 CAMIRI                                                                                                                                     GASOLINA ESPECIAL                                                                             20000      11400    8066.04            23333.96          0
+
+ID_ESTACION ESTACION                                                                                                                                               COMBUSTIBLE                                                                      EXISTENCIA_INICIAL DESPACHADO    VENDIDO EXISTENCIA_ESTIMADA  DESCUADRE
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------- ------------------ ---------- ---------- ------------------- ----------
+         21 ESTACION 21 CAMIRI                                                                                                                                     GASOLINA NORMAL                                                                               20000      35600   31466.46            24133.54          0
+         21 ESTACION 21 CAMIRI                                                                                                                                     GASOLINA PREMIUM                                                                              20000       9000    4332.34            24667.66          0
+         21 ESTACION 21 CAMIRI                                                                                                                                     GNV                                                                                            5000     168000     8111.6            164888.4          0
+         22 ESTACION 22 COCHABAMBA                                                                                                                                 DIESEL                                                                                        20000      55400   51810.66            23589.34          0
+         22 ESTACION 22 COCHABAMBA                                                                                                                                 GASOLINA ESPECIAL                                                                             20000      11500     8506.7             22993.3          0
+         22 ESTACION 22 COCHABAMBA                                                                                                                                 GASOLINA NORMAL                                                                               20000      34100   31139.73            22960.27          0
+         22 ESTACION 22 COCHABAMBA                                                                                                                                 GASOLINA PREMIUM                                                                              20000       7000    4050.45            22949.55          0
+         22 ESTACION 22 COCHABAMBA                                                                                                                                 GNV                                                                                            5000     168000    8321.69           164678.31          0
+
+107 rows selected.
+
+
