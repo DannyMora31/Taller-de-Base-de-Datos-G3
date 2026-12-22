@@ -1,0 +1,16 @@
+# Credenciales y llaves: nunca al repositorio
+.streamlit/secrets.toml
+*.pem
+*.key
+.env
+
+# Respaldos y datos personales (huellas): nunca al repositorio
+*.dmp
+*.dpdmp
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

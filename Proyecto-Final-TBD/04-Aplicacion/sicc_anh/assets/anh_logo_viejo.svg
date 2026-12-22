@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64" role="img" aria-label="SICC · Sistema Integrado de Control de Combustibles">
+  <rect x="0" y="0" width="240" height="64" rx="12" fill="#0B192C"/>
+  <rect x="10" y="10" width="44" height="44" rx="11" fill="#16304F" stroke="#00D2FF" stroke-width="1.5"/>
+  <path d="M32 16c-5.5 7.5-10 13-10 18.5A10 10 0 0 0 42 34.5C42 29 37.5 23.5 32 16zm0 25a5.5 5.5 0 0 1-5.5-5.5c0-2.5 1.8-5.5 5.5-10.3 3.7 4.8 5.5 7.8 5.5 10.3A5.5 5.5 0 0 1 32 41z" fill="#00D2FF"/>
+  <text x="66" y="33" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="1.5">SICC</text>
+  <text x="66" y="50" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#E5F0FF" letter-spacing="0.6">CONTROL DE COMBUSTIBLES</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="100%" stop-color="#16304F"/>
+    </linearGradient>
+    <linearGradient id="canopy" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D2FF"/>
+      <stop offset="100%" stop-color="#6FA8FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#sky)"/>
+  <!-- Andes silhouette -->
+  <path d="M0 270 L90 190 L165 235 L255 155 L345 220 L440 165 L535 225 L640 175 L640 360 L0 360 Z" fill="#16304F" opacity="0.9"/>
+  <!-- Ground -->
+  <rect x="0" y="275" width="640" height="85" fill="#0B192C"/>
+  <line x1="0" y1="275" x2="640" y2="275" stroke="#4A5D73" stroke-width="2"/>
+  <!-- Station Canopy -->
+  <rect x="115" y="130" width="410" height="26" rx="6" fill="#16304F" stroke="#4A5D73" stroke-width="2"/>
+  <rect x="115" y="130" width="410" height="8" rx="4" fill="url(#canopy)"/>
+  <text x="320" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#E5F0FF" letter-spacing="2">ESTACIÓN DE SERVICIO · CONTROL ANH</text>
+  <!-- Columns -->
+  <rect x="175" y="156" width="16" height="119" fill="#4A5D73"/>
+  <rect x="449" y="156" width="16" height="119" fill="#4A5D73"/>
+  <!-- Pumps -->
+  <g transform="translate(230,192)">
+    <rect x="0" y="0" width="46" height="83" rx="6" fill="#16304F" stroke="#00D2FF" stroke-width="2"/>
+    <rect x="8" y="10" width="30" height="22" rx="3" fill="#0B192C"/>
+    <text x="23" y="25" text-anchor="middle" font-family="monospace" font-size="9" fill="#00D2FF">Bs 3.74</text>
+    <rect x="10" y="42" width="26" height="6" rx="2" fill="#4A5D73"/>
+    <rect x="10" y="54" width="26" height="6" rx="2" fill="#4A5D73"/>
+    <path d="M46 25 Q58 25 58 45 L58 68" fill="none" stroke="#00D2FF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(364,192)">
+    <rect x="0" y="0" width="46" height="83" rx="6" fill="#16304F" stroke="#6FA8FF" stroke-width="2"/>
+    <rect x="8" y="10" width="30" height="22" rx="3" fill="#0B192C"/>
+    <text x="23" y="25" text-anchor="middle" font-family="monospace" font-size="9" fill="#6FA8FF">GNV 1.66</text>
+    <rect x="10" y="42" width="26" height="6" rx="2" fill="#4A5D73"/>
+    <rect x="10" y="54" width="26" height="6" rx="2" fill="#4A5D73"/>
+    <path d="M0 25 Q-12 25 -12 45 L-12 68" fill="none" stroke="#6FA8FF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Telemetry badges -->
+  <rect x="44" y="42" width="166" height="44" rx="8" fill="#16304F" stroke="#4A5D73"/>
+  <circle cx="62" cy="64" r="5" fill="#00D2FF"/>
+  <text x="76" y="60" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">PKG_OPERACIONES</text>
+  <text x="76" y="74" font-family="Inter, sans-serif" font-size="9" fill="#DCE4EE">Cupos · Precios · Auditoría</text>
+
+  <rect x="430" y="42" width="166" height="44" rx="8" fill="#16304F" stroke="#4A5D73"/>
+  <circle cx="448" cy="64" r="5" fill="#6FA8FF"/>
+  <text x="462" y="60" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">CONTROL BIOMÉTRICO</text>
+  <text x="462" y="74" font-family="Inter, sans-serif" font-size="9" fill="#DCE4EE">Anti-contrabando y acopio</text>
+</svg>
