@@ -1,0 +1,78 @@
+Evidencia: monitoreo de la VM (enunciado 3.11, parte A) - cuenta AWS del equipo, Ubuntu 24.04
+Ejecutado por Daniel por SSH el 21/12/2026 (~00:47-00:52 hora La Paz = 04:46 UTC). Solo lectura.
+Transcrito del texto pegado por el equipo (sin cambios en los valores).
+
+--- Comando 1 (sin sudo: docker dio "permission denied", no se cambiaron permisos) ---
+$ date; uptime; docker ps ...
+Mon Dec 21 04:46:57 UTC 2026
+ 04:46:57 up  1:00,  4 users,  load average: 0.00, 0.00, 0.00
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+
+--- Comando 2 (con sudo) ---
+$ sudo docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
+NAMES       STATUS             IMAGE
+oracleTBD   Up About an hour   gvenzl/oracle-free
+
+--- Comando 3 ---
+== CPU (nucleos) ==
+2
+== MEMORIA ==
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.6Gi       3.8Gi       1.5Gi       2.9Gi       5.0Gi
+Swap:             0B          0B          0B
+== DISCO ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        48G   16G   32G  33% /
+== CPU Y ACTIVIDAD DE DISCO (5 muestras) ==
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 4019008  29988 3004184    0    0   335    72  834    4  1  0 98  0  0  0
+ 0  0      0 4018968  29988 3004288    0    0     0     0  948  905  1  1 99  0  0  0
+ 0  0      0 4018968  29988 3004288    0    0     0    32 1026  952  1  1 98  1  0  0
+ 0  0      0 4018968  29988 3004288    0    0     0     0  938  886  1  1 98  0  0  0
+ 0  0      0 4018968  29988 3004288    0    0     0     0  843  846  1  1 99  0  0  0
+== RED (bytes acumulados) ==
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+enp39s0: 1616618   15026    0    0    0     0          0         0  1606867   14452    0    0    0     0       0          0
+veth13e4e75:  301911    1586    0    0    0     0          0         0   390926    2076    0    0    0     0       0          0
+
+Nota: la primera fila de vmstat es el promedio desde el arranque; las 4 siguientes son muestras de 1 segundo.
+
+--- Comando 4: consumo del contenedor Oracle (en reposo) - 21/12/2026 ~00:55 hora La Paz ---
+$ sudo docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.NetIO}}\t{{.BlockIO}}'
+NAME        CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O
+oracleTBD   1.72%     2.556GiB / 7.594GiB   33.66%    396kB / 307kB   890MB / 218MB
+
+--- Repeticion CON CARGA (comandos 3 y 4 repetidos por Daniel mientras Nancy ejecutaba 42_Carga_Para_Monitoreo.sql) ---
+$ sudo docker stats --no-stream ...
+NAME        CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O
+oracleTBD   21.14%    2.553GiB / 7.594GiB   33.62%    419kB / 322kB   914MB / 239MB
+== MEMORIA ==
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.6Gi       3.8Gi       1.5Gi       2.9Gi       5.0Gi
+Swap:             0B          0B          0B
+== DISCO ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        48G   16G   32G  33% /
+== CPU Y ACTIVIDAD DE DISCO (5 muestras) ==
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 3959420  30208 3032248    0    0   296    70  831    4  1  0 98  0  0  0
+ 1  0      0 3959420  30208 3032248    0    0     0     0 1803  879 51  1 49  0  0  0
+ 1  0      0 3959420  30208 3032248    0    0     0    32 1762  837 52  0 48  0  0  0
+ 1  0      0 3959420  30208 3032248    0    0     0     0 1615  760 50  1 49  0  0  0
+ 1  0      0 3959420  30208 3032248    0    0     0     0 1554  693 51  0 49  0  0  0
+== RED (bytes acumulados) ==
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+enp39s0: 2056624   20013    0    0    0     0          0         0  2101599   19246    0    0    0     0       0          0
+veth13e4e75:  322522    1868    0    0    0     0          0         0   419065    2374    0    0    0     0       0          0
+
+--- Salida de 42_Carga_Para_Monitoreo.sql (Nancy, usuario COMB; hora del servidor = UTC) ---
+Inicio de la carga: 05:01:48
+Fin de la carga:    05:02:28
+Consultas ejecutadas: 16694
+Procedimiento PL/SQL terminado correctamente.
+
+Nota: 05:01:48-05:02:28 UTC equivale a 01:01:48-01:02:28 hora de La Paz. El mensaje con las mediciones de Daniel
+llego a las 01:02 (hora de La Paz), por lo que coincide con la ventana de la carga; la hora exacta de cada muestra
+de vmstat no se registro (no se uso el script con marcas de hora).

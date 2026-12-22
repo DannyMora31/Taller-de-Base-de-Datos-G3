@@ -1,0 +1,107 @@
+Evidencia: salida de 40_Diagnostico_Monitoreo.sql DESPUES de la carga de 42_Carga_Para_Monitoreo.sql
+Base: Oracle 26ai Free, PDB FREEPDB1, conexion Admin_SYSTEM. Ejecutado el 21/12/2026 (~01:04 hora La Paz).
+Copia fiel del archivo subido por el equipo (sin cambios). Comparar con 40_Diagnostico_Monitoreo_salida.txt (antes).
+
+=== M1. Estado de la instancia ===
+
+INSTANCE_NAME    STATUS       DATABASE_STATUS   STARTUP_
+---------------- ------------ ----------------- --------
+FREE             OPEN         ACTIVE            21/12/26
+
+1 fila seleccionada. 
+
+=== M2. Contenedor actual (debe ser FREEPDB1) ===
+
+CONTENEDOR                                                                                                                                                                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+1 fila seleccionada. 
+
+=== M3. Sesiones de usuarios por estado ===
+
+STATUS     SESIONES
+-------- ----------
+ACTIVE            1
+INACTIVE          6
+
+2 filas seleccionadas. 
+
+=== M4. Limites de recursos (sesiones y procesos: actual / maximo) ===
+
+0 filas seleccionadas. 
+
+=== M5. Uso de tablespaces (porcentaje usado) ===
+
+TABLESPACE_NAME                PORCENTAJE_USADO
+------------------------------ ----------------
+TBS_COMBUSTIBLE                            3.68
+SYSAUX                                     2.18
+SYSTEM                                      .97
+TEMP                                        .01
+USERS                                         0
+UNDOTBS1                                      0
+
+6 filas seleccionadas. 
+
+=== M6. Lecturas y escrituras fisicas acumuladas desde el inicio ===
+
+NAME                                                                  VALUE
+---------------------------------------------------------------- ----------
+execute count                                                         29177
+physical reads                                                         6853
+physical writes                                                         856
+user commits                                                             10
+
+4 filas seleccionadas. 
+
+=== M7. Eventos de espera principales (sin los de reposo) ===
+
+EVENT                                         WAIT_CLASS         TOTAL_WAITS SEGUNDOS_ESPERA
+--------------------------------------------- ------------------ ----------- ---------------
+SQL*Net break/reset to client                 Application                132            9.62
+db file sequential read                       User I/O                  9480            4.37
+enq: CR - block range reuse ckpt              Other                       87             .58
+db file scattered read                        User I/O                   461             .45
+direct path write                             User I/O                   279             .32
+cursor: pin S wait on X                       Concurrency                  7             .07
+enq: TX - contention                          Other                        4             .06
+latch: shared pool                            Concurrency                 45             .04
+
+8 filas seleccionadas. 
+
+=== M8. Consultas SQL con mayor tiempo total (top 5) ===
+
+SQL_ID        EJECUCIONES SEGUNDOS_TOTALES LECTURAS_LOGICAS SQL_TEXTO                                                   
+------------- ----------- ---------------- ---------------- ------------------------------------------------------------
+9buhhb2uku7aw           1               40         12553892 DECLARE     v_t0     NUMBER := DBMS_UTILITY.GET_TIME;     v_
+4xwy3mn203hf0       16694            39.73         12553892 SELECT /*+ FULL(v) */ NVL(SUM(V.CANTIDAD), 0) FROM VENTA V W
+b39m8n96gxk7c          15             2.32            59258 call dbms_autotask_prvt.run_autotask ( :0,:1 )              
+ampw9ddqufjd3           5             2.22            57945 begin /*KAPI:capture*/ dbms_auto_index_internal.capture_sts;
+b8pmydawaqvjt           1             1.56           458562 DECLARE     TYPE t_ci IS TABLE OF venta.ci_comprador%TYPE;  
+
+5 filas seleccionadas. 
+
+=== M9. Consultas con mayor carga de lecturas (top 5) ===
+
+SQL_ID        EJECUCIONES LECTURAS_LOGICAS LECTURAS_DISCO SQL_TEXTO                                                   
+------------- ----------- ---------------- -------------- ------------------------------------------------------------
+9buhhb2uku7aw           1         12553892              0 DECLARE     v_t0     NUMBER := DBMS_UTILITY.GET_TIME;     v_
+4xwy3mn203hf0       16694         12553892              0 SELECT /*+ FULL(v) */ NVL(SUM(V.CANTIDAD), 0) FROM VENTA V W
+b8pmydawaqvjt           1           458562           1122 DECLARE     TYPE t_ci IS TABLE OF venta.ci_comprador%TYPE;  
+fucy1c5053uv4         600           451204            749 SELECT /*+ FULL(v) */ NVL(SUM(V.CANTIDAD), 0) FROM VENTA V W
+b39m8n96gxk7c          15            59258           1443 call dbms_autotask_prvt.run_autotask ( :0,:1 )              
+
+5 filas seleccionadas. 
+
+=== M10. Datos del sistema operativo que Oracle ve (CPU, memoria) ===
+
+STAT_NAME                           VALUE
+------------------------------ ----------
+NUM_CPUS                                2
+LOAD                           .0595703125
+PHYSICAL_MEMORY_BYTES          8153919488
+FREE_MEMORY_BYTES              4023947264
+
+4 filas seleccionadas. 
+
